@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provocarea iernii — Quiz cultural | Biblioteca AMTAP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #071326;
+      --navy-mid: #0d2347;
+      --royal-blue: #184994;
+      --royal-light: #2b67c2;
+      --gold: #d9b05a;
+      --gold-bright: #f2d28b;
+      --crimson: #9e2a3b;
+      --crimson-soft: rgba(158, 42, 59, 0.22);
+      --emerald: #1f8a5b;
+      --emerald-soft: rgba(31, 138, 91, 0.24);
+      --white: #f7f9fc;
+      --text-muted: #c6d4ea;
+      --glass: rgba(11, 29, 59, 0.8);
+      --border-gold: rgba(217, 176, 90, 0.35);
+      --shadow: 0 20px 50px rgba(3, 9, 20, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(43, 103, 194, 0.32), transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(217, 176, 90, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(158, 42, 59, 0.14), transparent 50%),
+        linear-gradient(165deg, var(--navy-deep) 0%, var(--navy-mid) 55%, #081830 100%);
+      overflow-x: hidden;
+    }
+
+    .bg-motifs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.14;
+    }
+
+    .bg-motifs svg {
+      position: absolute;
+      stroke: var(--gold-bright);
+      fill: none;
+    }
+
+    .motif-1 { top: 6%; left: -40px; width: 220px; }
+    .motif-2 { top: 28%; right: -50px; width: 250px; }
+    .motif-3 { bottom: 8%; left: 6%; width: 190px; }
+    .motif-4 { bottom: 16%; right: 8%; width: 210px; }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh) translateX(24px); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: rgba(7, 19, 38, 0.72);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(10px);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      height: 52px;
+      width: auto;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 4px 8px;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border-gold);
+      background: rgba(24, 73, 148, 0.35);
+      color: var(--white);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn:hover {
+      background: rgba(217, 176, 90, 0.22);
+      border-color: var(--gold-bright);
+    }
+
+    .chip-btn[aria-pressed="false"] {
+      opacity: 0.65;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      animation: fadeSlide 0.35s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(217, 176, 90, 0.14);
+      border: 1px solid rgba(217, 176, 90, 0.4);
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4.6vw, 3rem);
+      margin: 14px 0 8px;
+      line-height: 1.15;
+      background: linear-gradient(120deg, #ffffff 0%, var(--gold-bright) 65%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--gold-bright);
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+
+    .intro-text {
+      font-size: 1.03rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+      max-width: 72ch;
+      margin: 0 0 28px;
+    }
+
+    .intro-cta {
+      display: block;
+      margin-top: 8px;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .level-card {
+      text-align: left;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(217, 176, 90, 0.28);
+      background: rgba(7, 19, 38, 0.65);
+      color: var(--white);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .level-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-bright);
+    }
+
+    .level-card.selected {
+      border-color: var(--gold-bright);
+      background: linear-gradient(160deg, rgba(24, 73, 148, 0.52), rgba(13, 35, 71, 0.9));
+      box-shadow: 0 0 0 2px rgba(242, 210, 139, 0.35);
+    }
+
+    .level-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .level-badge-thumb {
+      width: 52px;
+      height: 74px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #050a12;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .badge-trio {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      background: #050a12;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(217, 176, 90, 0.25);
+    }
+
+    .badge-trio img {
+      width: 24px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .level-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .level-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.12rem;
+      margin: 2px 0 0;
+    }
+
+    .level-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #08152b;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 26px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 10px 26px rgba(217, 176, 90, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(217, 176, 90, 0.42);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border-gold);
+      background: rgba(24, 73, 148, 0.35);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 12px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold-bright);
+      background: rgba(217, 176, 90, 0.18);
+    }
+
+    .btn-danger {
+      appearance: none;
+      border: 1px solid rgba(240, 93, 114, 0.5);
+      background: rgba(158, 42, 59, 0.25);
+      color: #ffd7de;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hud-stat {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      background: rgba(7, 19, 38, 0.65);
+      border: 1px solid rgba(217, 176, 90, 0.25);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .hud-stat.urgent {
+      color: #ff8a9b;
+      border-color: #f05d72;
+      background: rgba(158, 42, 59, 0.28);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--royal-light), var(--gold-bright));
+      transition: width 0.35s ease;
+    }
+
+    .question-text {
+      font-size: clamp(1.18rem, 2.5vw, 1.48rem);
+      font-weight: 600;
+      line-height: 1.48;
+      margin: 0 0 22px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      border-radius: 15px;
+      border: 1px solid rgba(217, 176, 90, 0.28);
+      background: rgba(7, 19, 38, 0.72);
+      color: var(--white);
+      font-size: 1rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--gold-bright);
+      background: rgba(24, 73, 148, 0.45);
+      transform: translateX(4px);
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .option-btn.correct {
+      background: var(--emerald-soft);
+      border-color: #36c988;
+      color: #eafff5;
+    }
+
+    .option-btn.wrong {
+      background: var(--crimson-soft);
+      border-color: #f05d72;
+      color: #ffeaf0;
+    }
+
+    .feedback-box {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: rgba(7, 19, 38, 0.85);
+      border-left: 4px solid var(--gold-bright);
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .feedback-status {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin: 0 0 8px;
+    }
+
+    .feedback-status.ok { color: #56e3a4; }
+    .feedback-status.err { color: #ff7e92; }
+
+    .feedback-box p {
+      margin: 6px 0;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .feedback-sources {
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+    }
+
+    .actions-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 290px) 1fr;
+      gap: 28px;
+      align-items: center;
+      margin: 22px 0 28px;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 22px; }
+      .result-grid { grid-template-columns: 1fr; }
+    }
+
+    .badge-preview-wrap {
+      background: radial-gradient(circle at center, rgba(217, 176, 90, 0.22), rgba(5, 10, 18, 0.92));
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .badge-preview-wrap img {
+      max-width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .final-quote {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(217, 176, 90, 0.12);
+      border: 1px solid rgba(217, 176, 90, 0.35);
+      color: var(--gold-bright);
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 16px 0;
+    }
+
+    .comment-section {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(217, 176, 90, 0.25);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(217, 176, 90, 0.32);
+      background: rgba(7, 19, 38, 0.85);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    .comments-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .comment-item {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(7, 19, 38, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+    }
+
+    .export-table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(217, 176, 90, 0.25);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(24, 73, 148, 0.45);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      text-align: center;
+      padding: 20px 16px;
+      border-radius: 18px;
+      background: rgba(7, 19, 38, 0.72);
+      border: 1px solid rgba(217, 176, 90, 0.25);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .site-footer a {
+      color: var(--gold-bright);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+
+    .confetti-burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -16px;
+      width: 10px;
+      height: 16px;
+      border-radius: 2px;
+      animation: confettiFall 2.6s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+  </style>
+<script>
+    function badgeFallbackSvg(label) {
+      const safe = String(label || "AMTAP").replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='180' height='240' viewBox='0 0 180 240'>
+        <rect width='180' height='240' rx='18' fill='#091933' stroke='#f2d28b' stroke-width='4'/>
+        <circle cx='90' cy='102' r='46' fill='rgba(217,176,90,0.18)' stroke='#f2d28b' stroke-width='3'/>
+        <text x='90' y='110' text-anchor='middle' fill='#f2d28b' font-family='Cinzel,serif' font-size='22' font-weight='700'>AMTAP</text>
+        <text x='90' y='182' text-anchor='middle' fill='#ffffff' font-family='Plus Jakarta Sans,sans-serif' font-size='16' font-weight='700'>${safe}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+  </script>
+</head>
+<body>
+  <div class="bg-motifs" aria-hidden="true">
+    <svg class="motif-1" viewBox="0 0 200 200">
+      <polygon points="100,10 123,74 190,74 136,114 157,180 100,140 43,180 64,114 10,74 77,74" stroke-width="2"/>
+      <circle cx="100" cy="100" r="36" stroke-width="1.5"/>
+    </svg>
+    <svg class="motif-2" viewBox="0 0 240 160">
+      <line x1="10" y1="30" x2="230" y2="30" stroke-width="1.5"/>
+      <line x1="10" y1="50" x2="230" y2="50" stroke-width="1.5"/>
+      <line x1="10" y1="70" x2="230" y2="70" stroke-width="1.5"/>
+      <line x1="10" y1="90" x2="230" y2="90" stroke-width="1.5"/>
+      <line x1="10" y1="110" x2="230" y2="110" stroke-width="1.5"/>
+      <circle cx="80" cy="90" r="10" fill="rgba(242,210,139,0.5)"/>
+      <line x1="90" y1="90" x2="90" y2="25" stroke-width="2"/>
+      <circle cx="160" cy="70" r="10" fill="rgba(242,210,139,0.5)"/>
+      <line x1="170" y1="70" x2="170" y2="15" stroke-width="2"/>
+    </svg>
+    <svg class="motif-3" viewBox="0 0 180 180">
+      <rect x="35" y="35" width="110" height="110" transform="rotate(45 90 90)" stroke-width="2"/>
+      <rect x="55" y="55" width="70" height="70" stroke-width="1.5"/>
+    </svg>
+    <svg class="motif-4" viewBox="0 0 180 180">
+      <path d="M90 15 V165 M15 90 H165 M37 37 L143 143 M143 37 L37 143" stroke-width="2"/>
+      <circle cx="90" cy="90" r="24" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="confetti-burst" id="confettiBurst" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <img
+          src="Logo Biblioteca AMTAP.png"
+          alt="Logo Biblioteca AMTAP"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <p class="brand-title">Biblioteca AMTAP</p>
+          <p class="brand-sub">Rubrica „Pauza de cultură”</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button id="timerToggleBtn" class="chip-btn" type="button" aria-pressed="true">
+          ⏱️ Cronometru: Activ (20s)
+        </button>
+        <button id="soundToggleBtn" class="chip-btn" type="button" aria-pressed="true">
+          🔊 Sunet: Activ
+        </button>
+        <button id="openExportBtn" class="chip-btn" type="button">
+          📥 Export comentarii (AMTAP)
+        </button>
+      </div>
+    </header>
+
+    <!-- ECRAN 1: ÎNTÂMPINARE -->
+    <section id="welcomeScreen" class="card">
+      <span class="hero-kicker">Academia de Muzică, Teatru și Arte Plastice</span>
+      <h1>Provocarea iernii</h1>
+      <p class="subtitle">Quiz cultural - Biblioteca AMTAP</p>
+      <p class="intro-text">
+        Cât de bine cunoști universul sărbătorilor de iarnă? Te invităm într-o călătorie interactivă prin cultura, arta și tradițiile iernii! Descoperă poveștile, simbolurile și expresiile artistice ale iernii, de la colinde și obiceiuri străvechi până la capodopere din muzică, teatru, film și arte plastice.
+        <span class="intro-cta">👉 Testează-ți cunoștințele și acceptă provocarea!</span>
+      </p>
+
+      <div class="levels-grid" role="radiogroup" aria-label="Selectează nivelul de dificultate">
+        <button type="button" class="level-card selected" data-level="1">
+          <div class="level-top">
+            <img src="Insigna Explorator.png" alt="Insigna Explorator" class="level-badge-thumb" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('Explorator')">
+            <div>
+              <div class="level-tag">Nivelul 1 · Ușor</div>
+              <div class="level-name">Explorator</div>
+            </div>
+          </div>
+          <div class="level-meta">11 întrebări · 100 puncte / răspuns corect</div>
+        </button>
+
+        <button type="button" class="level-card" data-level="2">
+          <div class="level-top">
+            <img src="Insigna Cunoscator.png" alt="Insigna Cunoscător" class="level-badge-thumb" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('Cunoscător')">
+            <div>
+              <div class="level-tag">Nivelul 2 · Mediu</div>
+              <div class="level-name">Cunoscător</div>
+            </div>
+          </div>
+          <div class="level-meta">14 întrebări · 150 puncte / răspuns corect</div>
+        </button>
+
+        <button type="button" class="level-card" data-level="3">
+          <div class="level-top">
+            <img src="Insigna Maestru.png" alt="Insigna Maestru" class="level-badge-thumb" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('Maestru')">
+            <div>
+              <div class="level-tag">Nivelul 3 · Avansat</div>
+              <div class="level-name">Maestru</div>
+            </div>
+          </div>
+          <div class="level-meta">10 întrebări · 200 puncte / răspuns corect</div>
+        </button>
+
+        <button type="button" class="level-card" data-level="full">
+          <div class="level-top">
+            <div class="badge-trio" aria-hidden="true">
+              <img src="Insigna Explorator.png" alt="Insigna Explorator" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('EXP')">
+              <img src="Insigna Cunoscator.png" alt="Insigna Cunoscător" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('CUN')">
+              <img src="Insigna Maestru.png" alt="Insigna Maestru" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('MAE')">
+            </div>
+            <div>
+              <div class="level-tag">Maraton cultural</div>
+              <div class="level-name">Provocare completă</div>
+            </div>
+          </div>
+          <div class="level-meta">Toate cele 35 de întrebări · Punctaj progresiv</div>
+        </button>
+      </div>
+
+      <button id="startBtn" class="btn-primary" type="button">
+        Începe provocarea →
+      </button>
+    </section>
+
+    <!-- ECRAN 2: JOC -->
+    <section id="quizScreen" class="card hidden">
+      <div class="hud">
+        <span id="progressLabel" class="hud-stat">Întrebarea 1 din 11</span>
+        <span id="levelLabel" class="hud-stat">Nivelul 1: Explorator</span>
+        <span id="scoreLabel" class="hud-stat">Punctaj: 0</span>
+        <span id="timerLabel" class="hud-stat">⏱️ 00:20</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <h2 id="questionText" class="question-text"></h2>
+      <div id="optionsList" class="options-list"></div>
+
+      <div id="feedbackBox" class="feedback-box hidden">
+        <p id="feedbackStatus" class="feedback-status"></p>
+        <p id="feedbackExplanation"></p>
+        <p id="feedbackSources" class="feedback-sources"></p>
+      </div>
+
+      <div class="actions-bar">
+        <button id="nextBtn" class="btn-primary hidden" type="button">
+          Următoarea întrebare →
+        </button>
+      </div>
+    </section>
+
+    <!-- ECRAN 3: REZULTATE -->
+    <section id="resultScreen" class="card hidden">
+      <span class="hero-kicker">Provocare finalizată</span>
+      <h2 id="resultTitle" style="font-family:'Cinzel',serif;font-size:2rem;margin:10px 0 6px;"></h2>
+      <p id="resultSummary" class="subtitle"></p>
+
+      <div class="result-grid">
+        <div class="badge-preview-wrap">
+          <img id="resultBadgeImg" src="Insigna Explorator.png" alt="Insigna obținută">
+          <p id="resultBadgeCaption" style="margin:10px 0 0;font-weight:700;color:var(--gold-bright);"></p>
+        </div>
+
+        <div>
+          <div class="final-quote">
+            „Felicitări! Cultura se descoperă, se trăiește și se transmite mai departe. Biblioteca AMTAP îți urează sărbători cu inspirație, muzică și bucurie!”
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label for="recipientName" style="display:block;font-size:0.88rem;color:var(--text-muted);margin-bottom:6px;">
+              Numele pentru personalizarea insignei descărcate (opțional):
+            </label>
+            <input id="recipientName" type="text" placeholder="Ex.: Elena Popescu, masterandă AMTAP" />
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button id="downloadBadgeBtn" class="btn-primary" type="button">
+              ⬇️ Descarcă insigna (PNG)
+            </button>
+            <button id="restartBtn" class="btn-secondary" type="button">
+              ↺ Revino la început
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="comment-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <h3 style="font-family:'Cinzel',serif;color:var(--gold-bright);margin:0;">
+            Lasă un comentariu pentru rubrica „Pauza de cultură”
+          </h3>
+          <button id="resultExportBtn" type="button" class="btn-secondary">
+            📥 Pagina de export AMTAP
+          </button>
+        </div>
+        <form id="commentForm">
+          <div class="field-row">
+            <input id="commentAuthor" type="text" placeholder="Numele tău / Catedra" required />
+            <input id="commentRole" type="text" placeholder="Student / Masterand / Profesor (opțional)" />
+          </div>
+          <textarea id="commentText" rows="3" placeholder="Împărtășește impresiile tale despre quiz..." required></textarea>
+          <div class="actions-bar" style="justify-content:flex-start;">
+            <button type="submit" class="btn-secondary">Publică comentariul</button>
+          </div>
+        </form>
+        <div id="commentsList" class="comments-list"></div>
+      </div>
+    </section>
+
+    <!-- ECRAN 4: PAGINA DE EXPORT PENTRU BIBLIOTECARII AMTAP -->
+    <section id="exportScreen" class="card hidden">
+      <span class="hero-kicker">Administrare · Biblioteca AMTAP</span>
+      <h2 style="font-family:'Cinzel',serif;font-size:1.9rem;margin:10px 0 6px;">
+        Export comentarii — „Provocarea iernii”
+      </h2>
+      <p class="subtitle">Instrument dedicat bibliotecarilor pentru arhivarea impresiilor participanților</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;">
+        <button id="exportJsonBtn" type="button" class="btn-primary">⬇️ Export JSON</button>
+        <button id="exportCsvBtn" type="button" class="btn-secondary">⬇️ Export CSV (Excel/UTF-8)</button>
+        <button id="clearCommentsBtn" type="button" class="btn-danger">🗑️ Șterge comentariile locale</button>
+        <button id="backFromExportBtn" type="button" class="btn-secondary">← Înapoi</button>
+      </div>
+
+      <p id="exportCountLabel" style="color:var(--gold-bright);font-weight:600;margin:0 0 10px;"></p>
+
+      <div class="export-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Nume / Catedra</th>
+              <th>Statut</th>
+              <th>Mod / Insignă</th>
+              <th>Comentariu</th>
+            </tr>
+          </thead>
+          <tbody id="exportTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Un proiect cultural-educativ al Bibliotecii AMTAP – Rubrica „Pauza de cultură”.<br />
+      <a href="https://bibliotecamtap.blogspot.com/search/label/Pauza%20de%20cultur%C4%83" target="_blank" rel="noopener noreferrer">
+        https://bibliotecamtap.blogspot.com/
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const QUESTION_SECONDS = 20;
+
+    const LEVELS = {
+      1: {
+        name: "Explorator",
+        label: "Nivelul 1: Explorator",
+        pointsPerQuestion: 100,
+        badgeFile: "Insigna Explorator.png",
+        questions: [
+          {
+            q: "„Iarna” face parte din ciclul muzical „Anotimpurile”. Cine este compozitorul?",
+            options: ["a) Antonio Vivaldi", "b) Johann Sebastian Bach", "c) Wolfgang Amadeus Mozart"],
+            correct: 0,
+            points: 100,
+            explanation: "„Iarna” este al patrulea concert din ciclul Anotimpurile (Op. 8), compus de compozitorul italian Antonio Vivaldi și publicat în 1725.",
+            sources: "Encyclopædia Britannica (The Four Seasons); IMSLP / Petrucci Music Library."
+          },
+          {
+            q: "Cum se numește celebrul balet de iarnă compus de Piotr Ilici Ceaikovski?",
+            options: ["a) Lacul lebedelor", "b) Spărgătorul de nuci", "c) Giselle"],
+            correct: 1,
+            points: 100,
+            explanation: "Spărgătorul de nuci (1892) are acțiunea plasată în ajunul Crăciunului și este unul dintre cele mai cunoscute balete asociate sezonului hibernal.",
+            sources: "Encyclopædia Britannica (The Nutcracker); Teatrul Bolșoi (arhive de repertoriu)."
+          },
+          {
+            q: "Ce gen muzical tradițional românesc este asociat în special cu sărbătoarea Crăciunului?",
+            options: ["a) Doina", "b) Colindul", "c) Balada"],
+            correct: 1,
+            points: 100,
+            explanation: "Colindul este cântecul ceremonial de urare și vestire a Nașterii Domnului, interpretat în cete în perioada Crăciunului și a Anului Nou.",
+            sources: "Institutul de Etnografie și Folclor „Constantin Brăiloiu”; DEXonline."
+          },
+          {
+            q: "Ce instrument muzical este asociat tradițional cu colindele și atmosfera sărbătorilor de iarnă?",
+            options: ["a) Clopoțeii", "b) Oboiul", "c) Fagotul"],
+            correct: 0,
+            points: 100,
+            explanation: "Clopoțeii (și zurgălăii) acompaniază frecvent colindele, alaiurile și săniile de iarnă, evocând sonoritatea festivă a sezonului.",
+            sources: "Muzeul Țăranului Român; Grove Music Online."
+          },
+          {
+            q: "Cine a scris povestea „Crăiasa Zăpezii”?",
+            options: ["a) Frații Grimm", "b) Hans Christian Andersen", "c) Charles Perrault"],
+            correct: 1,
+            points: 100,
+            explanation: "Basmul Crăiasa Zăpezii a fost publicat de scriitorul danez Hans Christian Andersen în 1844, urmărind călătoria Gerdei pentru a-l salva pe Kay.",
+            sources: "H.C. Andersen Centret (Syddansk Universitet); Encyclopædia Britannica."
+          },
+          {
+            q: "Cine este autorul romanului „Colind de Crăciun” (A Christmas Carol)?",
+            options: ["a) Charles Dickens", "b) Mark Twain", "c) Oscar Wilde"],
+            correct: 0,
+            points: 100,
+            explanation: "Nuvela/romanul A Christmas Carol a fost publicat de Charles Dickens în decembrie 1843, contribuind decisiv la imaginarul modern al Crăciunului.",
+            sources: "British Library; Encyclopædia Britannica."
+          },
+          {
+            q: "Cine a scris povestea „Fetița cu chibrituri”, a cărei acțiune are loc în seara de Anul Nou?",
+            options: ["a) Hans Christian Andersen", "b) Lewis Carroll", "c) Frații Grimm"],
+            correct: 0,
+            points: 100,
+            explanation: "Povestea Fetița cu chibrituri (1845) aparține lui Hans Christian Andersen și surprinde contrastul dintre frigul iernii și viziunile calde ale fetiței.",
+            sources: "H.C. Andersen Centret; Oxford Reference."
+          },
+          {
+            q: "Ce simbol tradițional este asociat cu belșugul și reînnoirea în obiceiul Plugușorului?",
+            options: ["a) Plugul", "b) Felinarul", "c) Masca de teatru"],
+            correct: 0,
+            points: 100,
+            explanation: "Plugușorul reproduce simbolic aratul și semănatul de Anul Nou, plugul reprezentând fertilitatea și speranța unei recolte bogate.",
+            sources: "Muzeul Național al Satului „Dimitrie Gusti”; DEXonline."
+          },
+          {
+            q: "În filmul clasic „Singur acasă” (Home Alone), în ce oraș pleacă familia McCallister în vacanța de Crăciun, uitându-l pe Kevin acasă?",
+            options: ["a) Roma", "b) Paris", "c) Londra"],
+            correct: 1,
+            points: 100,
+            explanation: "Familia McCallister călătorește la Paris pentru sărbători, în timp ce Kevin rămâne singur în casa din suburbia Chicago.",
+            sources: "American Film Institute (AFI); IMDb."
+          },
+          {
+            q: "Ce element astronomic, pictat frecvent deasupra ieslei în icoanele și tablourile cu Nașterea Domnului, i-a călăuzit pe cei trei magi spre Betleem?",
+            options: ["a) Cometa Halley", "b) Steaua de la Betleem", "c) Luna plină"],
+            correct: 1,
+            points: 100,
+            explanation: "Conform tradiției creștine și Evangheliei după Matei, Steaua de la Betleem a indicat magilor locul nașterii lui Iisus.",
+            sources: "Biblia Ortodoxă / Enciclopedia Catolică; Metropolitan Museum of Art."
+          },
+          {
+            q: "Cum se continuă versul cunoscutului colind tradițional: „Astăzi s-a născut Hristos, / Mesia chip luminos...”?",
+            options: [
+              "a) „Lăudați și cântați / Și vă bucurați!”",
+              "b) „Deschideți porțile / Că vine iarna!”",
+              "c) „Ninge peste dealuri / În noaptea cea sfântă!”"
+            ],
+            correct: 0,
+            points: 100,
+            explanation: "Versurile continuă îndemnul liturgic și popular la laudă și bucurie pentru Nașterea Domnului.",
+            sources: "Antologii de colinde românești; Basilica.ro."
+          }
+        ]
+      },
+      2: {
+        name: "Cunoscător",
+        label: "Nivelul 2: Cunoscător",
+        pointsPerQuestion: 150,
+        badgeFile: "Insigna Cunoscator.png",
+        questions: [
+          {
+            q: "Ce pictor olandez este autorul lucrării „Vânători în zăpadă” (1565)?",
+            options: ["a) Rembrandt", "b) Pieter Bruegel cel Bătrân", "c) Johannes Vermeer"],
+            correct: 1,
+            points: 150,
+            explanation: "Tabloul face parte din seria anotimpurilor pictată de Pieter Bruegel cel Bătrân și se află în colecția Kunsthistorisches Museum din Viena.",
+            sources: "Kunsthistorisches Museum Wien; Encyclopædia Britannica."
+          },
+          {
+            q: "Cine a scris piesa „Poveste de iarnă” (The Winter's Tale)?",
+            options: ["a) William Shakespeare", "b) Molière", "c) Henrik Ibsen"],
+            correct: 0,
+            points: 150,
+            explanation: "The Winter's Tale este o piesă târzie a lui William Shakespeare, clasificată adesea drept tragicomedie sau „romance”.",
+            sources: "Royal Shakespeare Company; Encyclopædia Britannica."
+          },
+          {
+            q: "În ce țară europeană s-a dezvoltat tradiția bradului împodobit de Crăciun?",
+            options: ["a) Franța", "b) Germania", "c) Spania"],
+            correct: 1,
+            points: 150,
+            explanation: "Obiceiul modern al bradului de Crăciun împodobit s-a consolidat în spațiul germanic în epoca premodernă, de unde s-a răspândit internațional.",
+            sources: "Encyclopædia Britannica (Christmas tree); Library of Congress."
+          },
+          {
+            q: "Ce compozitor a creat celebrul vals „Dunărea albastră”, interpretat în mod tradițional în cadrul Concertului de Anul Nou de la Viena?",
+            options: ["a) Johann Strauss fiul", "b) Franz Schubert", "c) Frédéric Chopin"],
+            correct: 0,
+            points: 150,
+            explanation: "Valsul An der schönen blauen Donau (Op. 314) a fost compus de Johann Strauss II în 1866–1867 și este un bis emblematic la Viena.",
+            sources: "Wiener Philharmoniker; Musikverein Wien."
+          },
+          {
+            q: "În calendarul popular, ce sărbătoare marchează, de regulă, sfârșitul ciclului sărbătorilor de iarnă?",
+            options: ["a) Sfântul Nicolae", "b) Sfântul Ion (Soborul Sfântului Ioan Botezătorul)", "c) Sfântul Andrei"],
+            correct: 1,
+            points: 150,
+            explanation: "După Bobotează (6 ianuarie), ziua Sfântului Ion (7 ianuarie) încheie tradițional ciclul colindatului și al manifestărilor de iarnă.",
+            sources: "Institutul de Etnografie și Folclor „Constantin Brăiloiu”; Doxologia."
+          },
+          {
+            q: "Cum se numește forma tradițională de teatru popular românesc de iarnă, care pune în scenă drama religioasă a Nașterii Domnului și dialogul dintre Magi și regele Irod?",
+            options: ["a) Călușarii", "b) Viflaimul (sau Irozii)", "c) Jocul Ursului"],
+            correct: 1,
+            points: 150,
+            explanation: "Viflaimul este o piesă folclorică dramatică de Crăciun care îmbină elemente biblice cu personaje comice și satire sociale.",
+            sources: "Muzeul Țăranului Român; Dicționarul de etnologie și folclor."
+          },
+          {
+            q: "Cum se numesc obiectele de panificație împletite în forma cifrei 8, oferite în dar colindătorilor în semn de belșug și armonie?",
+            options: ["a) Cozonaci împletiți", "b) Colaci (sau Crăciunei)", "c) Plăcinte cu brânză"],
+            correct: 1,
+            points: 150,
+            explanation: "Colacii rituali au formă circulară sau împletită, simbolizând continuitatea, ospitalitatea și binecuvântarea casei.",
+            sources: "DEXonline; Muzeul Național al Satului „Dimitrie Gusti”."
+          },
+          {
+            q: "Ce poet a scris versuri memorabile despre iarnă, inclusiv poezia „Iarna”, în care apar versurile „Din văzduh cumplita iarnă cerne norii de zăpadă”?",
+            options: ["a) Mihai Eminescu", "b) Vasile Alecsandri", "c) George Coșbuc"],
+            correct: 1,
+            points: 150,
+            explanation: "„Iarna” face parte din ciclul Pasteluri de Vasile Alecsandri, publicat în revista Convorbiri literare.",
+            sources: "Academia Română (Dicționarul literaturii române); Biblioteca Academiei Române."
+          },
+          {
+            q: "Care este numele dansului ritualic cu măști, specific mai ales zonei Moldovei, în care un personaj mascat joacă, moare și apoi „învie”, simbolizând renașterea naturii?",
+            options: ["a) Jocul Caprei", "b) Călușarii", "c) Sârba"],
+            correct: 0,
+            points: 150,
+            explanation: "Jocul Caprei este un obicei cu mască zoomorfă a cărui secvență de cădere/moarte și ridicare simbolizează ciclul regenerării agrare.",
+            sources: "Institutul de Etnografie și Folclor „Constantin Brăiloiu”; Patrimoniul cultural imaterial (UNESCO / MC)."
+          },
+          {
+            q: "Cine este „Moș Ajun” în mitologia populară românească și care este legătura sa cu Moș Crăciun?",
+            options: [
+              "a) Fratele mai mic (sau ciobanul) lui Moș Crăciun, care vestește sărbătoarea pe 24 decembrie",
+              "b) Un spirit al pădurii fără legătură cu ciclul Crăciunului",
+              "c) Un personaj împrumutat din mitologia nordică în secolul XX"
+            ],
+            correct: 0,
+            points: 150,
+            explanation: "În credințele populare românești, Moș Ajun este asociat zilei de 24 decembrie și apare adesea ca frate mai mic sau păstor în relație cu Moș Crăciun.",
+            sources: "Romulus Vulcănescu, Mitologie română; DEXonline."
+          },
+          {
+            q: "Ce interpret celebru de muzică folk și colinde, originar din Maramureș, a lansat albumul „Colinde”?",
+            options: ["a) Ștefan Hrușcă", "b) Tudor Gheorghe", "c) Nicu Alifantis"],
+            correct: 0,
+            points: 150,
+            explanation: "Ștefan Hrușcă a consacrat publicului larg numeroase colinde tradiționale maramureșene prin discurile sale de sărbători.",
+            sources: "Documentarul AGERPRES dedicat lui Ștefan Hrușcă; Electrecord; UCMR."
+          },
+          {
+            q: "Ce compozitor român, autor al operetei „Crai nou”, a scris piese corale de iarnă și colinde?",
+            options: ["a) Ciprian Porumbescu", "b) George Enescu", "c) Dinu Lipatti"],
+            correct: 0,
+            points: 150,
+            explanation: "Ciprian Porumbescu a îmbinat filonul folcloric cu scriitura corală și teatrală, fiind cunoscut pentru opereta Crai nou și piese de inspirație populară.",
+            sources: "Muzeul Memorial „Ciprian Porumbescu” Stupca; Grove Music Online."
+          },
+          {
+            q: "Cine a regizat filmul animat de Crăciun „Polar Express” (2004), în care Tom Hanks interpretează mai multe roluri?",
+            options: ["a) Robert Zemeckis", "b) Chris Columbus", "c) Tim Burton"],
+            correct: 0,
+            points: 150,
+            explanation: "The Polar Express (2004) a fost regizat de Robert Zemeckis folosind tehnologia performance capture.",
+            sources: "American Film Institute (AFI); British Film Institute (BFI)."
+          },
+          {
+            q: "Ce piesă a dramaturgului norvegian Henrik Ibsen începe în Ajunul Crăciunului, cu Nora Helmer împodobind bradul?",
+            options: ["a) „O casă de păpuși” (Nora)", "b) „Strigoii”", "c) „Rața sălbatică”"],
+            correct: 0,
+            points: 150,
+            explanation: "Acțiunea dramei Et dukkehjem (1879) debutează în Ajunul Crăciunului în locuința familiei Helmer.",
+            sources: "National Library of Norway (IbsenStage); Encyclopædia Britannica."
+          }
+        ]
+      },
+      3: {
+        name: "Maestru",
+        label: "Nivelul 3: Maestru",
+        pointsPerQuestion: 200,
+        badgeFile: "Insigna Maestru.png",
+        questions: [
+          {
+            q: "Ce compozitor și etnomuzicolog român a publicat monumentala culegere „303 colinde cu text și melodie” (apărută la Craiova, premiată cu Premiul „Năsturel” în 1932)?",
+            options: ["a) Sabin Drăgoi", "b) Constantin Brăiloiu", "c) Béla Bartók"],
+            correct: 0,
+            points: 200,
+            explanation: "Sabin Drăgoi (1894–1968) a cules și notat peste 300 de colinde din Transilvania și Banat în volumul „303 colinde cu text și melodie”, valorificându-le în miniaturi polifonice precum „Colo-n susu”.",
+            sources: "Biblioteca Digitală a României (CIMEC)."
+          },
+          {
+            q: "Cine a compus muzica celebrului colind coral „O, ce veste minunată!” în forma sa armonizată pentru cor la 1906?",
+            options: ["a) Dumitru Georgescu Kiriac", "b) Sabin Drăgoi", "c) Gheorghe Dima"],
+            correct: 0,
+            points: 200,
+            explanation: "Melodia are rădăcini populare/tradiționale, iar armonizarea corală consacrată din 1906 îi este atribuită lui Dumitru Georgescu Kiriac.",
+            sources: "Universitatea Națională de Muzică București; Catalogul colecțiilor corale românești."
+          },
+          {
+            q: "În ce an a fost compus „Oratoriul Bizantin de Crăciun – Nașterea Domnului” de Paul Constantinescu?",
+            options: ["a) 1936", "b) 1947", "c) 1958"],
+            correct: 1,
+            points: 200,
+            explanation: "Finalizat în 1947, „Oratoriul Bizantin de Crăciun” îmbină cântarea psaltică de tradiție bizantină cu polifonia vocal-simfonică.",
+            sources: "Catalogul discografic al Editurii Casa Radio."
+          },
+          {
+            q: "Cine a regizat filmul de animație „Omul de zăpadă” (The Snowman), lansat în 1982?",
+            options: ["a) Dianne Jackson", "b) Hayao Miyazaki", "c) Walt Disney"],
+            correct: 0,
+            points: 200,
+            explanation: "Scurtmetrajul animat britanic The Snowman (1982), bazat pe cartea lui Raymond Briggs, a fost regizat de Dianne Jackson pentru Channel 4.",
+            sources: "British Film Institute / Channel 4."
+          },
+          {
+            q: "Ce pictor și grafician din Republica Moldova este renumit pentru lucrările dedicate satului tradițional, folclorului și obiceiurilor de iarnă?",
+            options: ["a) Igor Vieru", "b) Valentina Rusu-Ciobanu", "c) Aurel David"],
+            correct: 0,
+            points: 200,
+            explanation: "Igor Vieru (1923–1988), originar din Cernoleuca, a realizat pânze și ilustrații inspirate din tradițiile și bucuriile iernii.",
+            sources: "Muzeul Național de Artă al Moldovei (MNAM)."
+          },
+          {
+            q: "Care este originea probabilă a refrenului arhaic „Lerui, ler” din colindele românești, conform cercetătorilor?",
+            options: [
+              "a) Expresia latină Domine Deus / Alleluia ori o ipoteză solară/istorică (precum Aurelian)",
+              "b) Un împrumut lexical recent din franceza secolului XIX",
+              "c) O onomatopee introdusă exclusiv în tipăriturile secolului XX"
+            ],
+            correct: 0,
+            points: 200,
+            explanation: "Etimologia refrenului „lerui, ler” rămâne disputată în filologie, principalele ipoteze fiind formula latină Alleluia / Domine Deus sau reinterpretări antice.",
+            sources: "Alexandru Rosetti, Istoria limbii române; Petru Caraman."
+          },
+          {
+            q: "Ce compozitor și dirijor din Republica Moldova (1939–2024), fost profesor la AMTAP și autor al suitei corale „Colinde”, a marcat școala corală basarabeană?",
+            options: ["a) Teodor Zgureanu", "b) Eugen Doga", "c) Ștefan Neaga"],
+            correct: 0,
+            points: 200,
+            explanation: "Teodor Zgureanu (1939–2024) a condus colective corale de referință („Doina”, „Moldova”, „Renaissance”) și a compus lucrări corale pe teme de iarnă.",
+            sources: "Bibliomusic Chișinău; Revista Arta (AȘM)."
+          },
+          {
+            q: "Ce compozitor baroc german a scris „Oratoriul de Crăciun” (Weihnachtsoratorium, BWV 248)?",
+            options: ["a) Johann Sebastian Bach", "b) Georg Philipp Telemann", "c) Dietrich Buxtehude"],
+            correct: 0,
+            points: 200,
+            explanation: "Weihnachtsoratorium (BWV 248) este alcătuit din șase cantate destinate perioadei dintre Crăciun și Bobotează, compuse de Johann Sebastian Bach în 1734.",
+            sources: "Bach Digital (Bach-Archiv Leipzig); Grove Music Online."
+          },
+          {
+            q: "Ce muzicolog și folclorist de referință din Republica Moldova a avut un rol esențial în culegerea și cercetarea colindelor basarabene?",
+            options: ["a) Gleb Ciaicovschi-Mereșanu", "b) Gavriil Musicescu", "c) Alexandru Cristea"],
+            correct: 0,
+            points: 200,
+            explanation: "Gleb Ciaicovschi-Mereșanu (1919–1999) a activat în cadrul cabinetului de folclor de la Conservatorul din Chișinău (actualmente AMTAP).",
+            sources: "Agenția Națională a Arhivelor din RM; Repozitoriul AMTAP."
+          },
+          {
+            q: "Ce sacrificiu fac Della și Jim în ajunul Crăciunului, în celebra nuvelă „Darul magilor” (The Gift of the Magi) de O. Henry?",
+            options: [
+              "a) Renunță la cele mai prețioase bunuri ale lor pentru a-și cumpăra cadouri unul altuia",
+              "b) Pornesc într-o călătorie spre nord în căutarea unui brad de Crăciun",
+              "c) Își vând locuința pentru a finanța un spectacol caritabil de teatru"
+            ],
+            correct: 0,
+            points: 200,
+            explanation: "Della își vinde părul pentru lanțul de platină al ceasului lui Jim, iar Jim își vinde ceasul pentru pieptenii ornamentali ai Dellei.",
+            sources: "Encyclopædia Britannica; Library of Congress."
+          }
+        ]
+      }
+    };
+
+    const FULL_QUESTIONS = [
+      ...LEVELS[1].questions,
+      ...LEVELS[2].questions,
+      ...LEVELS[3].questions
+    ];
+
+    let selectedMode = "1";
+    let sessionQuestions = [];
+    let sessionLabel = "";
+    let currentIndex = 0;
+    let currentCorrectDisplayIndex = 0;
+    let score = 0;
+    let maxScore = 0;
+    let correctCount = 0;
+    let remainingSeconds = QUESTION_SECONDS;
+    let totalElapsedSeconds = 0;
+    let questionAnswered = false;
+    let timerInterval = null;
+    let timerEnabled = true;
+    let soundEnabled = true;
+    let previousScreenId = "welcomeScreen";
+    let lastResultMeta = {
+      earned: false,
+      badgeName: "Nicio insignă",
+      badgeFile: "",
+      pctRounded: 0,
+      modeLabel: "Nivelul 1: Explorator"
+    };
+
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const exportScreen = document.getElementById("exportScreen");
+
+    const progressLabel = document.getElementById("progressLabel");
+    const levelLabel = document.getElementById("levelLabel");
+    const scoreLabel = document.getElementById("scoreLabel");
+    const timerLabel = document.getElementById("timerLabel");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackStatus = document.getElementById("feedbackStatus");
+    const feedbackExplanation = document.getElementById("feedbackExplanation");
+    const feedbackSources = document.getElementById("feedbackSources");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function stripOptionPrefix(text) {
+      return text.replace(/^[a-c]\)\s*/i, "");
+    }
+
+    function badgeFallbackSvg(label) {
+      const safe = String(label || "AMTAP").replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='180' height='240' viewBox='0 0 180 240'>
+        <rect width='180' height='240' rx='18' fill='#091933' stroke='#f2d28b' stroke-width='4'/>
+        <circle cx='90' cy='102' r='46' fill='rgba(217,176,90,0.18)' stroke='#f2d28b' stroke-width='3'/>
+        <text x='90' y='110' text-anchor='middle' fill='#f2d28b' font-family='Cinzel,serif' font-size='22' font-weight='700'>AMTAP</text>
+        <text x='90' y='182' text-anchor='middle' fill='#ffffff' font-family='Plus Jakarta Sans,sans-serif' font-size='16' font-weight='700'>${safe}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function initSnow() {
+      const layer = document.getElementById("snowLayer");
+      for (let i = 0; i < 28; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        const size = 2 + Math.random() * 4;
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.animationDuration = `${8 + Math.random() * 10}s`;
+        flake.style.animationDelay = `${Math.random() * 8}s`;
+        flake.style.opacity = `${0.25 + Math.random() * 0.5}`;
+        layer.appendChild(flake);
+      }
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const sequences = {
+          correct: [
+            { freq: 587.33, delay: 0, dur: 0.14 },
+            { freq: 880.0, delay: 0.11, dur: 0.24 }
+          ],
+          wrong: [
+            { freq: 277.18, delay: 0, dur: 0.16 },
+            { freq: 220.0, delay: 0.14, dur: 0.26 }
+          ],
+          win: [
+            { freq: 523.25, delay: 0, dur: 0.14 },
+            { freq: 659.25, delay: 0.12, dur: 0.14 },
+            { freq: 783.99, delay: 0.24, dur: 0.14 },
+            { freq: 1046.5, delay: 0.36, dur: 0.36 }
+          ]
+        };
+        const notes = sequences[type] || sequences.correct;
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type === "wrong" ? "sawtooth" : "triangle";
+          osc.frequency.value = n.freq;
+          gain.gain.setValueAtTime(type === "wrong" ? 0.05 : 0.08, ctx.currentTime + n.delay);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + n.delay + n.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + n.delay);
+          osc.stop(ctx.currentTime + n.delay + n.dur + 0.02);
+        });
+      } catch (_) {}
+    }
+
+    function triggerConfetti() {
+      const burst = document.getElementById("confettiBurst");
+      const colors = ["#f2d28b", "#d9b05a", "#2b67c2", "#ffffff", "#d44b62"];
+      for (let i = 0; i < 48; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.45}s`;
+        burst.appendChild(piece);
+        setTimeout(() => piece.remove(), 3100);
+      }
+    }
+
+    function formatClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function stopQuestionTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      if (!timerEnabled) {
+        timerLabel.textContent = "⏱️ Dezactivat";
+        timerLabel.classList.remove("urgent");
+        return;
+      }
+      remainingSeconds = QUESTION_SECONDS;
+      updateTimerLabel();
+      timerInterval = setInterval(() => {
+        if (questionAnswered) return;
+        remainingSeconds--;
+        totalElapsedSeconds++;
+        updateTimerLabel();
+        if (remainingSeconds <= 0) {
+          stopQuestionTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateTimerLabel() {
+      timerLabel.textContent = `⏱️ 00:${String(Math.max(0, remainingSeconds)).padStart(2, "0")}`;
+      timerLabel.classList.toggle("urgent", remainingSeconds <= 5 && timerEnabled);
+    }
+
+    function showScreen(targetId) {
+      [welcomeScreen, quizScreen, resultScreen, exportScreen].forEach(el => {
+        el.classList.toggle("hidden", el.id !== targetId);
+      });
+    }
+
+    document.querySelectorAll(".level-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".level-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedMode = card.dataset.level;
+      });
+    });
+
+    document.getElementById("timerToggleBtn").addEventListener("click", (e) => {
+      timerEnabled = !timerEnabled;
+      e.currentTarget.setAttribute("aria-pressed", String(timerEnabled));
+      e.currentTarget.textContent = timerEnabled
+        ? `⏱️ Cronometru: Activ (${QUESTION_SECONDS}s)`
+        : "⏱️ Cronometru: Oprit";
+      if (!quizScreen.classList.contains("hidden") && !questionAnswered) {
+        if (timerEnabled) startQuestionTimer();
+        else {
+          stopQuestionTimer();
+          timerLabel.textContent = "⏱️ Dezactivat";
+          timerLabel.classList.remove("urgent");
+        }
+      }
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.setAttribute("aria-pressed", String(soundEnabled));
+      e.currentTarget.textContent = soundEnabled ? "🔊 Sunet: Activ" : "🔇 Sunet: Oprit";
+    });
+
+    document.getElementById("openExportBtn").addEventListener("click", () => {
+      const visible = [welcomeScreen, quizScreen, resultScreen, exportScreen].find(el => !el.classList.contains("hidden"));
+      if (visible && visible.id !== "exportScreen") previousScreenId = visible.id;
+      renderExportTable();
+      showScreen("exportScreen");
+    });
+
+    document.getElementById("resultExportBtn").addEventListener("click", () => {
+      previousScreenId = "resultScreen";
+      renderExportTable();
+      showScreen("exportScreen");
+    });
+
+    document.getElementById("backFromExportBtn").addEventListener("click", () => {
+      showScreen(previousScreenId || "welcomeScreen");
+    });
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      if (selectedMode === "full") {
+        sessionQuestions = shuffleArray(FULL_QUESTIONS);
+        sessionLabel = "Provocare completă (35 întrebări)";
+      } else {
+        const lvl = LEVELS[Number(selectedMode)];
+        sessionQuestions = shuffleArray(lvl.questions);
+        sessionLabel = lvl.label;
+      }
+
+      currentIndex = 0;
+      score = 0;
+      maxScore = sessionQuestions.reduce((acc, q) => acc + q.points, 0);
+      correctCount = 0;
+      totalElapsedSeconds = 0;
+
+      showScreen("quizScreen");
+      renderQuestion();
+    });
+
+    function renderQuestion() {
+      questionAnswered = false;
+      const qObj = sessionQuestions[currentIndex];
+      const total = sessionQuestions.length;
+
+      progressLabel.textContent = `Întrebarea ${currentIndex + 1} din ${total}`;
+      levelLabel.textContent = sessionLabel;
+      scoreLabel.textContent = `Punctaj: ${score} / ${maxScore}`;
+      progressFill.style.width = `${(currentIndex / total) * 100}%`;
+
+      questionText.textContent = qObj.q;
+      optionsList.innerHTML = "";
+      feedbackBox.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+
+      const preparedOptions = qObj.options.map((optText, idx) => ({
+        text: stripOptionPrefix(optText),
+        isCorrect: idx === qObj.correct
+      }));
+
+      const shuffledOptions = shuffleArray(preparedOptions);
+      const letters = ["a", "b", "c"];
+      currentCorrectDisplayIndex = shuffledOptions.findIndex(o => o.isCorrect);
+
+      shuffledOptions.forEach((optObj, displayIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = `${letters[displayIdx]}) ${optObj.text}`;
+        btn.addEventListener("click", () => handleAnswer(displayIdx));
+        optionsList.appendChild(btn);
+      });
+
+      startQuestionTimer();
+    }
+
+    function lockOptions(chosenIdx, isTimeout) {
+      questionAnswered = true;
+      stopQuestionTimer();
+      const qObj = sessionQuestions[currentIndex];
+      const buttons = optionsList.querySelectorAll(".option-btn");
+      buttons.forEach(b => (b.disabled = true));
+      buttons[currentCorrectDisplayIndex].classList.add("correct");
+
+      if (isTimeout) {
+        feedbackStatus.textContent = "Timpul a expirat (20s).";
+        feedbackStatus.className = "feedback-status err";
+        playTone("wrong");
+      } else if (chosenIdx === currentCorrectDisplayIndex) {
+        score += qObj.points;
+        correctCount++;
+        scoreLabel.textContent = `Punctaj: ${score} / ${maxScore}`;
+        feedbackStatus.textContent = `Răspuns corect! +${qObj.points} puncte`;
+        feedbackStatus.className = "feedback-status ok";
+        playTone("correct");
+      } else {
+        buttons[chosenIdx].classList.add("wrong");
+        feedbackStatus.textContent = "Răspuns incorect.";
+        feedbackStatus.className = "feedback-status err";
+        playTone("wrong");
+      }
+
+      feedbackExplanation.textContent = `Explicație: ${qObj.explanation}`;
+      feedbackSources.textContent = `Surse: ${qObj.sources}`;
+      feedbackBox.classList.remove("hidden");
+
+      nextBtn.textContent =
+        currentIndex === sessionQuestions.length - 1
+          ? "Vezi rezultatul final →"
+          : "Următoarea întrebare →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (questionAnswered) return;
+      lockOptions(chosenIdx, false);
+    }
+
+    function handleTimeout() {
+      if (questionAnswered) return;
+      lockOptions(-1, true);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      const total = sessionQuestions.length;
+      if (currentIndex < total - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        progressFill.style.width = "100%";
+        finishQuiz();
+      }
+    });
+
+    function computeBadgeForSession() {
+      const total = sessionQuestions.length || 1;
+      const pct = (correctCount / total) * 100;
+
+      if (pct >= 99) {
+        return { earned: true, pct, name: "Maestru", file: "Insigna Maestru.png" };
+      }
+      if (pct >= 80) {
+        return { earned: true, pct, name: "Cunoscător", file: "Insigna Cunoscator.png" };
+      }
+      if (pct >= 50) {
+        return { earned: true, pct, name: "Explorator", file: "Insigna Explorator.png" };
+      }
+      return { earned: false, pct, name: "Nicio insignă", file: "" };
+    }
+
+    function finishQuiz() {
+      stopQuestionTimer();
+      showScreen("resultScreen");
+
+      const badge = computeBadgeForSession();
+      const total = sessionQuestions.length;
+      const pctRounded = Math.round(badge.pct);
+      const timeText = timerEnabled ? formatClock(totalElapsedSeconds) : "Dezactivat";
+
+      lastResultMeta = {
+        earned: badge.earned,
+        badgeName: badge.name,
+        badgeFile: badge.file,
+        pctRounded,
+        modeLabel: sessionLabel
+      };
+
+      const titleEl = document.getElementById("resultTitle");
+      const summaryEl = document.getElementById("resultSummary");
+      const badgeImg = document.getElementById("resultBadgeImg");
+      const badgeCaption = document.getElementById("resultBadgeCaption");
+      const downloadBtn = document.getElementById("downloadBadgeBtn");
+      const nameInputWrap = document.getElementById("recipientName").parentElement;
+
+      summaryEl.textContent =
+        `Ai răspuns corect la ${correctCount} din ${total} întrebări (${pctRounded}%) · Punctaj: ${score} / ${maxScore} · Timp: ${timeText}`;
+
+      if (badge.earned) {
+        titleEl.textContent = `Insigna ${badge.name}`;
+        badgeImg.src = badge.file;
+        badgeImg.alt = `Insigna ${badge.name}`;
+        badgeImg.style.display = "inline-block";
+        badgeCaption.textContent = `${sessionLabel} · Rezultat: ${pctRounded}%`;
+        downloadBtn.classList.remove("hidden");
+        nameInputWrap.classList.remove("hidden");
+        playTone("win");
+        triggerConfetti();
+      } else {
+        titleEl.textContent = "Mai încearcă o dată!";
+        badgeImg.style.display = "none";
+        badgeCaption.textContent = `Ai obținut ${pctRounded}%. Pentru a primi o insignă ai nevoie de cel puțin 50% răspunsuri corecte.`;
+        downloadBtn.classList.add("hidden");
+        nameInputWrap.classList.add("hidden");
+        playTone("wrong");
+      }
+
+      renderComments();
+    }
+
+    document.getElementById("downloadBadgeBtn").addEventListener("click", async () => {
+      if (!lastResultMeta.earned) return;
+
+      const recipient = document.getElementById("recipientName").value.trim() || "Participant AMTAP";
+      const total = sessionQuestions.length || 11;
+      const timeText = timerEnabled ? formatClock(totalElapsedSeconds) : "Dezactivat";
+      const statsLine = `Ai răspuns corect la ${correctCount} din ${total} întrebări (${lastResultMeta.pctRounded}%) · Punctaj: ${score} / ${maxScore} · Timp: ${timeText}`;
+      const img = document.getElementById("resultBadgeImg");
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 960;
+      canvas.height = 1200;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 960, 1200);
+      grad.addColorStop(0, "#071326");
+      grad.addColorStop(1, "#184994");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "#f2d28b";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+
+      const drawOverlay = () => {
+        ctx.fillStyle = "#f2d28b";
+        ctx.font = "bold 36px Cinzel, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("PROVOCAREA IERNII — BIBLIOTECA AMTAP", 480, 92);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "600 32px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(recipient, 480, 965);
+
+        ctx.fillStyle = "#f2d28b";
+        ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(`Insigna ${lastResultMeta.badgeName} · ${lastResultMeta.modeLabel}`, 480, 1015);
+
+        ctx.fillStyle = "#e6eefc";
+        ctx.font = "500 22px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(statsLine, 480, 1070);
+
+        const triggerDownload = (href) => {
+          const link = document.createElement("a");
+          link.download = `Insigna_${lastResultMeta.badgeName}_AMTAP.png`;
+          link.href = href;
+          link.rel = "noopener";
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => link.remove(), 250);
+        };
+
+        try {
+          const dataUrl = canvas.toDataURL("image/png");
+          triggerDownload(dataUrl);
+        } catch (_) {
+          // Nu declanșăm link direct către PNG (deschide filă nouă în browser); informăm utilizatorul.
+          alert(
+            "Browserul a blocat exportul canvas (de obicei la deschiderea prin file://). " +
+            "Rulează pagina printr-un server local (http://localhost) sau pe GitHub Pages pentru descărcarea insignei personalizate."
+          );
+        }
+      };
+
+      const drawBadgeFrame = (badgeImg) => {
+        if (badgeImg && badgeImg.complete && badgeImg.naturalWidth > 0) {
+          const ratio = Math.min(620 / badgeImg.naturalWidth, 720 / badgeImg.naturalHeight);
+          const w = badgeImg.naturalWidth * ratio;
+          const h = badgeImg.naturalHeight * ratio;
+          ctx.drawImage(badgeImg, (960 - w) / 2, 145, w, h);
+        } else {
+          ctx.save();
+          ctx.fillStyle = "rgba(217, 176, 90, 0.14)";
+          ctx.strokeStyle = "#f2d28b";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(480, 490, 170, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#f2d28b";
+          ctx.font = "bold 46px Cinzel, serif";
+          ctx.textAlign = "center";
+          ctx.fillText(lastResultMeta.badgeName.toUpperCase(), 480, 505);
+          ctx.restore();
+        }
+        drawOverlay();
+      };
+
+      const badgeSrc = lastResultMeta.badgeFile || img.getAttribute("src") || "";
+      const loadImageSafe = (src) => new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const tempImg = new Image();
+        tempImg.onload = () => resolve(tempImg);
+        tempImg.onerror = () => resolve(null);
+        tempImg.src = src;
+      });
+
+      let loadedBadge = null;
+      try {
+        const resp = await fetch(badgeSrc, { cache: "no-store" });
+        if (resp.ok) {
+          const blob = await resp.blob();
+          const objUrl = URL.createObjectURL(blob);
+          loadedBadge = await loadImageSafe(objUrl);
+          setTimeout(() => URL.revokeObjectURL(objUrl), 4000);
+        }
+      } catch (_) {}
+
+      if (!loadedBadge) {
+        loadedBadge = await loadImageSafe(badgeSrc);
+      }
+      if (!loadedBadge && img.complete && img.naturalWidth > 0) {
+        loadedBadge = img;
+      }
+      drawBadgeFrame(loadedBadge);
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      stopQuestionTimer();
+      showScreen("welcomeScreen");
+    });
+
+    const COMMENTS_KEY = "amtap_provocarea_iernii_comments_v1";
+
+    function loadComments() {
+      try {
+        return JSON.parse(localStorage.getItem(COMMENTS_KEY) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderComments() {
+      const list = document.getElementById("commentsList");
+      const items = loadComments();
+      if (!items.length) {
+        list.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">Încă nu există comentarii salvate pe acest dispozitiv.</p>`;
+        return;
+      }
+      list.innerHTML = items
+        .slice()
+        .reverse()
+        .map(c => `
+          <div class="comment-item">
+            <strong style="color:var(--gold-bright);">${escapeHtml(c.author)}</strong>
+            ${c.role ? `<span style="color:var(--text-muted);"> · ${escapeHtml(c.role)}</span>` : ""}
+            ${c.mode ? `<span style="color:var(--text-muted);"> · ${escapeHtml(c.mode)}</span>` : ""}
+            <p style="margin:6px 0 0;color:var(--white);">${escapeHtml(c.text)}</p>
+          </div>
+        `)
+        .join("");
+    }
+
+    function renderExportTable() {
+      const items = loadComments();
+      const tbody = document.getElementById("exportTableBody");
+      const countEl = document.getElementById("exportCountLabel");
+      countEl.textContent = `Total comentarii înregistrate local: ${items.length}`;
+
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--text-muted);">Nu există comentarii de exportat.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items
+        .slice()
+        .reverse()
+        .map(c => `
+          <tr>
+            <td>${escapeHtml(new Date(c.date).toLocaleString("ro-MD"))}</td>
+            <td>${escapeHtml(c.author)}</td>
+            <td>${escapeHtml(c.role || "—")}</td>
+            <td>${escapeHtml(c.mode || lastResultMeta.modeLabel)}</td>
+            <td>${escapeHtml(c.text)}</td>
+          </tr>
+        `)
+        .join("");
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const items = loadComments();
+      downloadFile(
+        "comentarii_provocarea_iernii_amtap.json",
+        JSON.stringify({ proiect: "Provocarea iernii - Biblioteca AMTAP", exportedAt: new Date().toISOString(), items }, null, 2),
+        "application/json;charset=utf-8"
+      );
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const items = loadComments();
+      const headers = ["Data", "Nume / Catedra", "Statut", "Mod / Insignă", "Punctaj", "Comentariu"];
+      const csvEscape = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [
+        headers.map(csvEscape).join(","),
+        ...items.map(c => [c.date, c.author, c.role || "", c.mode || "", c.score || "", c.text].map(csvEscape).join(","))
+      ];
+      downloadFile("comentarii_provocarea_iernii_amtap.csv", "﻿" + rows.join("\n"), "text/csv;charset=utf-8");
+    });
+
+    document.getElementById("clearCommentsBtn").addEventListener("click", () => {
+      if (confirm("Sigur dorești să ștergi toate comentariile salvate local pe acest dispozitiv?")) {
+        localStorage.removeItem(COMMENTS_KEY);
+        renderComments();
+        renderExportTable();
+      }
+    });
+
+    document.getElementById("commentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const author = document.getElementById("commentAuthor").value.trim();
+      const role = document.getElementById("commentRole").value.trim();
+      const text = document.getElementById("commentText").value.trim();
+      if (!author || !text) return;
+
+      const items = loadComments();
+      items.push({
+        author,
+        role,
+        text,
+        mode: `${lastResultMeta.modeLabel} (${lastResultMeta.badgeName})`,
+        score: `${score}/${maxScore}`,
+        date: new Date().toISOString()
+      });
+      localStorage.setItem(COMMENTS_KEY, JSON.stringify(items));
+      e.target.reset();
+      renderComments();
+    });
+
+    initSnow();
+  </script>
+</body>
+</html>
