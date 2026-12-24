@@ -1874,16 +1874,33 @@
       const text = document.getElementById("commentText").value.trim();
       if (!author || !text) return;
 
-      const items = loadComments();
-      items.push({
+      const comment = {
         author,
         role,
         text,
         mode: `${lastResultMeta.modeLabel} (${lastResultMeta.badgeName})`,
         score: `${score}/${maxScore}`,
         date: new Date().toISOString()
-      });
+      };
+
+      // Păstrează arhivarea locală existentă.
+      const items = loadComments();
+      items.push(comment);
       localStorage.setItem(COMMENTS_KEY, JSON.stringify(items));
+
+      // Trimite separat comentariul către Google Sheets prin Apps Script.
+      // Apps Script primește JSON în e.postData.contents.
+      fetch("https://script.google.com/macros/s/AKfycbznkp2S1_g40qAmpGG7tlHWn_Q3-528OM45wORzFR2m3UM7f7b8lLEcS2Utw9DYjc3_6A/exec", {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(comment)
+      }).catch(error => {
+        console.error("Comentariul a rămas salvat local, dar transmiterea către Google Sheets a eșuat:", error);
+      });
+
       e.target.reset();
       renderComments();
     });
