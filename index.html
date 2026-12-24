@@ -863,8 +863,9 @@
             <input id="commentRole" type="text" placeholder="Student / Masterand / Profesor (opțional)" />
           </div>
           <textarea id="commentText" rows="3" placeholder="Împărtășește impresiile tale despre quiz..." required></textarea>
-          <div class="actions-bar" style="justify-content:flex-start;">
+          <div class="actions-bar" style="justify-content:flex-start;align-items:center;">
             <button type="submit" class="btn-secondary">Publică comentariul</button>
+            <span id="commentStatus" role="status" aria-live="polite" style="font-size:0.9rem;color:var(--gold-bright);"></span>
           </div>
         </form>
         <div id="commentsList" class="comments-list"></div>
@@ -1644,6 +1645,7 @@
       }
 
       renderComments();
+      loadRemoteComments();
     }
 
     document.getElementById("downloadBadgeBtn").addEventListener("click", async () => {
@@ -1784,12 +1786,24 @@
 
     function renderComments() {
       const list = document.getElementById("commentsList");
-      const items = loadComments();
-      if (!items.length) {
-        list.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">Încă nu există comentarii salvate pe acest dispozitiv.</p>`;
+      const localItems = loadComments().map(c => ({ ...c, source: "local" }));
+      const combined = remoteCommentsCache.length ? remoteCommentsCache : localItems;
+
+      // Adaugă eventualele comentarii locale recente care nu au apărut încă în răspunsul remote
+      const seen = new Set(combined.map(c => `${c.date}|${c.author}|${c.text}`));
+      localItems.forEach(c => {
+        const key = `${c.date}|${c.author}|${c.text}`;
+        if (!seen.has(key)) {
+          combined.push(c);
+          seen.add(key);
+        }
+      });
+
+      if (!combined.length) {
+        list.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">Încă nu există comentarii afișate.</p>`;
         return;
       }
-      list.innerHTML = items
+      list.innerHTML = combined
         .slice()
         .reverse()
         .map(c => `
@@ -1867,11 +1881,44 @@
       }
     });
 
+    const COMMENTS_SHEET_URL = "https://script.google.com/macros/s/AKfycbyepaC66t-c_XCyG6fP561N1NEdyLluHmcKNV-FGQF66JEhuT2v5pWy8WkqnJ2V8WbMwA/exec";
+    let remoteCommentsCache = [];
+
+    function normalizeRemoteComment(item) {
+      if (!item || typeof item !== "object") return null;
+      return {
+        date: item.date || item.Data || new Date().toISOString(),
+        author: item.author || item["Nume / Catedra"] || "Participant",
+        role: item.role || item.Statut || "",
+        mode: item.mode || item["Mod / Insignă"] || "",
+        score: item.score || item.Punctaj || "",
+        text: item.text || item.Comentariu || "",
+        source: "remote"
+      };
+    }
+
+    async function loadRemoteComments() {
+      const statusEl = document.getElementById("commentStatus");
+      try {
+        const res = await fetch(COMMENTS_SHEET_URL, { method: "GET", cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const rawItems = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+        remoteCommentsCache = rawItems.map(normalizeRemoteComment).filter(c => c && c.text);
+        renderComments();
+      } catch (err) {
+        if (statusEl && !statusEl.textContent) {
+          console.warn("Nu s-au putut încărca comentariile din Google Sheets:", err);
+        }
+      }
+    }
+
     document.getElementById("commentForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const author = document.getElementById("commentAuthor").value.trim();
       const role = document.getElementById("commentRole").value.trim();
       const text = document.getElementById("commentText").value.trim();
+      const statusEl = document.getElementById("commentStatus");
       if (!author || !text) return;
 
       const comment = {
@@ -1888,18 +1935,32 @@
       items.push(comment);
       localStorage.setItem(COMMENTS_KEY, JSON.stringify(items));
 
+      if (statusEl) {
+        statusEl.textContent = "Se trimite comentariul...";
+      }
+
       // Trimite separat comentariul către Google Sheets prin Apps Script.
       // Apps Script primește JSON în e.postData.contents.
-      fetch("https://script.google.com/macros/s/AKfycbyepaC66t-c_XCyG6fP561N1NEdyLluHmcKNV-FGQF66JEhuT2v5pWy8WkqnJ2V8WbMwA/exec", {
+      fetch(COMMENTS_SHEET_URL, {
         method: "POST",
         mode: "no-cors",
         headers: {
           "Content-Type": "text/plain;charset=utf-8"
         },
         body: JSON.stringify(comment)
-      }).catch(error => {
-        console.error("Comentariul a rămas salvat local, dar transmiterea către Google Sheets a eșuat:", error);
-      });
+      })
+        .then(() => {
+          if (statusEl) {
+            statusEl.textContent = "Comentariul a fost trimis și salvat.";
+          }
+          setTimeout(loadRemoteComments, 1200);
+        })
+        .catch(error => {
+          console.error("Comentariul a rămas salvat local, dar transmiterea către Google Sheets a eșuat:", error);
+          if (statusEl) {
+            statusEl.textContent = "Salvat local (verificarea spre Google Sheets a întâmpinat o eroare).";
+          }
+        });
 
       e.target.reset();
       renderComments();
