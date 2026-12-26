@@ -270,7 +270,7 @@
       height: 74px;
       object-fit: contain;
       border-radius: 8px;
-      background: #050a12;
+      background: transparent;
       padding: 2px;
       flex-shrink: 0;
     }
@@ -280,7 +280,7 @@
       align-items: center;
       gap: 4px;
       flex-shrink: 0;
-      background: #050a12;
+      background: rgba(5, 10, 18, 0.55);
       padding: 4px;
       border-radius: 8px;
       border: 1px solid rgba(217, 176, 90, 0.25);
@@ -520,6 +520,97 @@
       border-radius: 12px;
     }
 
+    .badge-claim-box {
+      margin: 16px 0 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(16, 48, 98, 0.72), rgba(7, 19, 38, 0.88));
+      border: 1px solid rgba(242, 210, 139, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .badge-claim-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-claim-row {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge-claim-row input {
+      flex: 1 1 240px;
+      min-width: 0;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(242, 210, 139, 0.42);
+      background: rgba(5, 13, 27, 0.9);
+      color: var(--white);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .badge-claim-row input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(242, 210, 139, 0.18);
+    }
+
+    .btn-download-badge {
+      appearance: none;
+      border: 1px solid rgba(255, 240, 196, 0.65);
+      background: linear-gradient(135deg, #f7df9e 0%, #d9b05a 52%, #b98b34 100%);
+      color: #071326;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 13px 22px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(217, 176, 90, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-download-badge:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 14px 32px rgba(242, 210, 139, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-download-badge:active {
+      transform: translateY(0);
+    }
+
+    .btn-download-badge svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .result-actions-secondary {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .badge-claim-row {
+        flex-direction: column;
+      }
+      .btn-download-badge {
+        width: 100%;
+      }
+    }
+
     .final-quote {
       padding: 18px 20px;
       border-radius: 16px;
@@ -529,6 +620,17 @@
       font-weight: 500;
       line-height: 1.65;
       margin: 16px 0;
+    }
+
+    .next-level-box {
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(31, 138, 91, 0.18);
+      border: 1px solid rgba(86, 227, 164, 0.45);
+      color: #eafff5;
+      font-weight: 600;
+      line-height: 1.6;
+      margin: 14px 0 18px;
     }
 
     .comment-section {
@@ -604,8 +706,34 @@
       font-weight: 700;
     }
 
-    .site-footer {
+    .export-dock {
       margin-top: 28px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: rgba(7, 19, 38, 0.72);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .export-dock-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--gold-bright);
+      margin: 0 0 4px;
+    }
+
+    .export-dock-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .site-footer {
+      margin-top: 20px;
       text-align: center;
       padding: 20px 16px;
       border-radius: 18px;
@@ -648,7 +776,7 @@
       100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
     }
   </style>
-<script>
+  <script>
     function badgeFallbackSvg(label) {
       const safe = String(label || "AMTAP").replace(/[<>&"]/g, "");
       const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='180' height='240' viewBox='0 0 180 240'>
@@ -713,9 +841,6 @@
         <button id="soundToggleBtn" class="chip-btn" type="button" aria-pressed="true">
           🔊 Sunet: Activ
         </button>
-        <button id="openExportBtn" class="chip-btn" type="button">
-          📥 Export comentarii (AMTAP)
-        </button>
       </div>
     </header>
 
@@ -732,50 +857,50 @@
       <div class="levels-grid" role="radiogroup" aria-label="Selectează nivelul de dificultate">
         <button type="button" class="level-card selected" data-level="1">
           <div class="level-top">
-            <img src="Insigna Explorator.png" alt="Insigna Explorator" class="level-badge-thumb" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('Explorator')">
+            <img src="Insigna Explorator.png" alt="Insigna Explorator" class="level-badge-thumb" onerror="this.onerror=null;this.src=badgeFallbackSvg('Explorator')">
             <div>
               <div class="level-tag">Nivelul 1 · Ușor</div>
               <div class="level-name">Explorator</div>
             </div>
           </div>
-          <div class="level-meta">11 întrebări · 100 puncte / răspuns corect</div>
+          <div class="level-meta">10 întrebări · 100 puncte / răspuns corect · 20s</div>
         </button>
 
         <button type="button" class="level-card" data-level="2">
           <div class="level-top">
-            <img src="Insigna Cunoscator.png" alt="Insigna Cunoscător" class="level-badge-thumb" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('Cunoscător')">
+            <img src="Insigna Cunoscator.png" alt="Insigna Cunoscător" class="level-badge-thumb" onerror="this.onerror=null;this.src=badgeFallbackSvg('Cunoscător')">
             <div>
               <div class="level-tag">Nivelul 2 · Mediu</div>
               <div class="level-name">Cunoscător</div>
             </div>
           </div>
-          <div class="level-meta">14 întrebări · 150 puncte / răspuns corect</div>
+          <div class="level-meta">11 întrebări · 150 puncte / răspuns corect · 20s</div>
         </button>
 
         <button type="button" class="level-card" data-level="3">
           <div class="level-top">
-            <img src="Insigna Maestru.png" alt="Insigna Maestru" class="level-badge-thumb" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('Maestru')">
+            <img src="Insigna Maestru.png" alt="Insigna Maestru" class="level-badge-thumb" onerror="this.onerror=null;this.src=badgeFallbackSvg('Maestru')">
             <div>
               <div class="level-tag">Nivelul 3 · Avansat</div>
               <div class="level-name">Maestru</div>
             </div>
           </div>
-          <div class="level-meta">10 întrebări · 200 puncte / răspuns corect</div>
+          <div class="level-meta">12 întrebări · 200 puncte / răspuns corect · 30s</div>
         </button>
 
         <button type="button" class="level-card" data-level="full">
           <div class="level-top">
             <div class="badge-trio" aria-hidden="true">
-              <img src="Insigna Explorator.png" alt="Insigna Explorator" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('EXP')">
-              <img src="Insigna Cunoscator.png" alt="Insigna Cunoscător" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('CUN')">
-              <img src="Insigna Maestru.png" alt="Insigna Maestru" onerror="this.onerror=null;this.src=(typeof badgeFallbackSvg==='function'?badgeFallbackSvg('MAE')">
+              <img src="Insigna Explorator.png" alt="Insigna Explorator" onerror="this.onerror=null;this.src=badgeFallbackSvg('EXP')">
+              <img src="Insigna Cunoscator.png" alt="Insigna Cunoscător" onerror="this.onerror=null;this.src=badgeFallbackSvg('CUN')">
+              <img src="Insigna Maestru.png" alt="Insigna Maestru" onerror="this.onerror=null;this.src=badgeFallbackSvg('MAE')">
             </div>
             <div>
               <div class="level-tag">Maraton cultural</div>
               <div class="level-name">Provocare completă</div>
             </div>
           </div>
-          <div class="level-meta">Toate cele 35 de întrebări · Punctaj progresiv</div>
+          <div class="level-meta">Toate cele 33 de întrebări · Punctaj progresiv · 20s</div>
         </button>
       </div>
 
@@ -787,7 +912,7 @@
     <!-- ECRAN 2: JOC -->
     <section id="quizScreen" class="card hidden">
       <div class="hud">
-        <span id="progressLabel" class="hud-stat">Întrebarea 1 din 11</span>
+        <span id="progressLabel" class="hud-stat">Întrebarea 1 din 10</span>
         <span id="levelLabel" class="hud-stat">Nivelul 1: Explorator</span>
         <span id="scoreLabel" class="hud-stat">Punctaj: 0</span>
         <span id="timerLabel" class="hud-stat">⏱️ 00:20</span>
@@ -826,23 +951,33 @@
         </div>
 
         <div>
-          <div class="final-quote">
-            „Felicitări! Cultura se descoperă, se trăiește și se transmite mai departe. Biblioteca AMTAP îți urează sărbători cu inspirație, muzică și bucurie!”
-          </div>
+          <div id="finalQuote" class="final-quote"></div>
+          <div id="nextLevelBox" class="next-level-box hidden"></div>
 
-          <div style="margin-bottom:14px;">
-            <label for="recipientName" style="display:block;font-size:0.88rem;color:var(--text-muted);margin-bottom:6px;">
-              Numele pentru personalizarea insignei descărcate (opțional):
+          <div id="badgeClaimBox" class="badge-claim-box">
+            <label for="recipientName" class="badge-claim-label">
+              Numele pentru personalizarea insignei descărcate (opțional)
             </label>
-            <input id="recipientName" type="text" placeholder="Ex.: Elena Popescu, masterandă AMTAP" />
+            <div class="badge-claim-row">
+              <input id="recipientName" type="text" placeholder="Ex.: Elena Popescu, masterandă AMTAP" />
+              <button id="downloadBadgeBtn" class="btn-download-badge" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Descarcă insigna</span>
+              </button>
+            </div>
           </div>
 
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button id="downloadBadgeBtn" class="btn-primary" type="button">
-              ⬇️ Descarcă insigna (PNG)
+          <div class="result-actions-secondary">
+            <button id="nextLevelBtn" class="btn-primary hidden" type="button"></button>
+            <button id="replayLevelBtn" class="btn-secondary" type="button">
+              ↻ Reia acest nivel
             </button>
             <button id="restartBtn" class="btn-secondary" type="button">
-              ↺ Revino la început
+              ↺ Meniu principal
             </button>
           </div>
         </div>
@@ -853,9 +988,6 @@
           <h3 style="font-family:'Cinzel',serif;color:var(--gold-bright);margin:0;">
             Lasă un comentariu pentru rubrica „Pauza de cultură”
           </h3>
-          <button id="resultExportBtn" type="button" class="btn-secondary">
-            📥 Pagina de export AMTAP
-          </button>
         </div>
         <form id="commentForm">
           <div class="field-row">
@@ -905,6 +1037,17 @@
       </div>
     </section>
 
+    <!-- SECȚIUNEA „EXPORT COMENTARII” POZIȚIONATĂ LA FINALUL PAGINII -->
+    <section class="export-dock" aria-label="Export comentarii Biblioteca AMTAP">
+      <div>
+        <p class="export-dock-title">Export comentarii — Administrare Biblioteca AMTAP</p>
+        <p class="export-dock-sub">Accesează arhiva locală a impresiilor pentru descărcare în format JSON sau CSV.</p>
+      </div>
+      <button id="openExportBtn" class="chip-btn" type="button">
+        📥 Export comentarii (AMTAP)
+      </button>
+    </section>
+
     <footer class="site-footer">
       Un proiect cultural-educativ al Bibliotecii AMTAP – Rubrica „Pauza de cultură”.<br />
       <a href="https://bibliotecamtap.blogspot.com/search/label/Pauza%20de%20cultur%C4%83" target="_blank" rel="noopener noreferrer">
@@ -914,33 +1057,41 @@
   </div>
 
   <script>
-    const QUESTION_SECONDS = 20;
+    const LEVEL_CONGRATS = {
+      "1": "„Felicitări pentru primul pas! Ai deschis ușa iernii culturale — Biblioteca AMTAP îți urează sărbători luminoase, cu muzică și inspirație.”",
+      "2": "„Bravo! Ai trecut cu bine de provocările de mijloc — ritmul artei te poartă mai departe. Sărbători senine din partea Bibliotecii AMTAP!”",
+      "3": "„Excelentă stăpânire a detaliilor! Nivelul avansat ți-a stat pe măsură — Biblioteca AMTAP îți dorește un An Nou plin de armonie și descoperiri.”",
+      "full": "„Performanță de colecție! Ai parcurs toate cele 33 de provocări ale iernii. Biblioteca AMTAP îți urează sărbători cu inspirație, muzică și bucurie!”"
+    };
+
+    const PERFECT_SCORE_ENCOURAGEMENT = {
+      "1": {
+        text: "Ai demonstrat că ai o bună bază de cunoștințe! Ești pregătit pentru Nivelul Mediu. Continuă provocarea!",
+        nextMode: "2",
+        btnLabel: "Treci la Nivelul II – Mediu →"
+      },
+      "2": {
+        text: "Excelent! Ai trecut fără greșeală de acest nivel. Te așteaptă provocarea avansată!",
+        nextMode: "3",
+        btnLabel: "Treci la Nivelul III – Avansat →"
+      },
+      "3": {
+        text: "Impresionant! Ai demonstrat o excelentă stăpânire a cunoștințelor. Ești pregătit pentru Provocarea completă!",
+        nextMode: "full",
+        btnLabel: "Acceptă Provocarea completă →"
+      }
+    };
 
     const LEVELS = {
       1: {
         name: "Explorator",
         label: "Nivelul 1: Explorator",
         pointsPerQuestion: 100,
+        secondsPerQuestion: 20,
         badgeFile: "Insigna Explorator.png",
         questions: [
           {
-            q: "„Iarna” face parte din ciclul muzical „Anotimpurile”. Cine este compozitorul?",
-            options: ["a) Antonio Vivaldi", "b) Johann Sebastian Bach", "c) Wolfgang Amadeus Mozart"],
-            correct: 0,
-            points: 100,
-            explanation: "„Iarna” este al patrulea concert din ciclul Anotimpurile (Op. 8), compus de compozitorul italian Antonio Vivaldi și publicat în 1725.",
-            sources: "Encyclopædia Britannica (The Four Seasons); IMSLP / Petrucci Music Library."
-          },
-          {
-            q: "Cum se numește celebrul balet de iarnă compus de Piotr Ilici Ceaikovski?",
-            options: ["a) Lacul lebedelor", "b) Spărgătorul de nuci", "c) Giselle"],
-            correct: 1,
-            points: 100,
-            explanation: "Spărgătorul de nuci (1892) are acțiunea plasată în ajunul Crăciunului și este unul dintre cele mai cunoscute balete asociate sezonului hibernal.",
-            sources: "Encyclopædia Britannica (The Nutcracker); Teatrul Bolșoi (arhive de repertoriu)."
-          },
-          {
-            q: "Ce gen muzical tradițional românesc este asociat în special cu sărbătoarea Crăciunului?",
+            q: "Cum se numește cântecul tradițional interpretat în perioada Crăciunului, prin care este vestită Nașterea Domnului sau sunt transmise urări de bine?",
             options: ["a) Doina", "b) Colindul", "c) Balada"],
             correct: 1,
             points: 100,
@@ -948,7 +1099,7 @@
             sources: "Institutul de Etnografie și Folclor „Constantin Brăiloiu”; DEXonline."
           },
           {
-            q: "Ce instrument muzical este asociat tradițional cu colindele și atmosfera sărbătorilor de iarnă?",
+            q: "Care dintre următoarele instrumente acompaniază cel mai frecvent colindele și peisajul sonor al sărbătorilor de iarnă?",
             options: ["a) Clopoțeii", "b) Oboiul", "c) Fagotul"],
             correct: 0,
             points: 100,
@@ -956,7 +1107,7 @@
             sources: "Muzeul Țăranului Român; Grove Music Online."
           },
           {
-            q: "Cine a scris povestea „Crăiasa Zăpezii”?",
+            q: "Cine este autorul basmului „Crăiasa Zăpezii” (The Snow Queen)?",
             options: ["a) Frații Grimm", "b) Hans Christian Andersen", "c) Charles Perrault"],
             correct: 1,
             points: 100,
@@ -964,20 +1115,12 @@
             sources: "H.C. Andersen Centret (Syddansk Universitet); Encyclopædia Britannica."
           },
           {
-            q: "Cine este autorul romanului „Colind de Crăciun” (A Christmas Carol)?",
-            options: ["a) Charles Dickens", "b) Mark Twain", "c) Oscar Wilde"],
-            correct: 0,
+            q: "În „Amintiri din copilărie” de Ion Creangă, ce obicei tradițional de iarnă practicau băieții din Humulești în ajunul Anului Nou, provocând uneori supărarea gospodarilor din sat?",
+            options: ["a) Mersul cu Steaua", "b) Uratul (Plugușorul)", "c) Jocurile cu măști de Urs"],
+            correct: 1,
             points: 100,
-            explanation: "Nuvela/romanul A Christmas Carol a fost publicat de Charles Dickens în decembrie 1843, contribuind decisiv la imaginarul modern al Crăciunului.",
-            sources: "British Library; Encyclopædia Britannica."
-          },
-          {
-            q: "Cine a scris povestea „Fetița cu chibrituri”, a cărei acțiune are loc în seara de Anul Nou?",
-            options: ["a) Hans Christian Andersen", "b) Lewis Carroll", "c) Frații Grimm"],
-            correct: 0,
-            points: 100,
-            explanation: "Povestea Fetița cu chibrituri (1845) aparține lui Hans Christian Andersen și surprinde contrastul dintre frigul iernii și viziunile calde ale fetiței.",
-            sources: "H.C. Andersen Centret; Oxford Reference."
+            explanation: "În Partea a II-a din Amintiri din copilărie, Nică și prietenii săi pornesc cu Plugușorul pe la casele gospodarilor în ajunul Sfântului Vasile, episodul culminând cu fuga lor din fața mătușii Mărioara și a popii Oșlobanu.",
+            sources: "Creangă, Ion. Amintiri din copilărie, Iași: Editura Junimea, 1970 (publicată inițial în Convorbiri literare, 1881–1882)."
           },
           {
             q: "Ce simbol tradițional este asociat cu belșugul și reînnoirea în obiceiul Plugușorului?",
@@ -996,12 +1139,61 @@
             sources: "American Film Institute (AFI); IMDb."
           },
           {
-            q: "Ce element astronomic, pictat frecvent deasupra ieslei în icoanele și tablourile cu Nașterea Domnului, i-a călăuzit pe cei trei magi spre Betleem?",
+            q: "Ce semnificație religioasă și iconografică are „Steaua” cu care merg colindătorii de Crăciun?",
             options: ["a) Cometa Halley", "b) Steaua de la Betleem", "c) Luna plină"],
             correct: 1,
             points: 100,
             explanation: "Conform tradiției creștine și Evangheliei după Matei, Steaua de la Betleem a indicat magilor locul nașterii lui Iisus.",
             sources: "Biblia Ortodoxă / Enciclopedia Catolică; Metropolitan Museum of Art."
+          },
+          {
+            q: "În ce țară europeană s-a dezvoltat tradiția bradului împodobit de Crăciun?",
+            options: ["a) Franța", "b) Germania", "c) Spania"],
+            correct: 1,
+            points: 100,
+            explanation: "Obiceiul modern al bradului de Crăciun împodobit s-a consolidat în spațiul germanic în epoca premodernă, de unde s-a răspândit internațional.",
+            sources: "Encyclopædia Britannica (Christmas tree); Library of Congress."
+          },
+          {
+            q: "Cum se numește baletul compus de Piotr Ilici Ceaikovski, devenit una dintre cele mai cunoscute creații muzicale asociate Crăciunului?",
+            options: ["a) Lacul lebedelor", "b) Spărgătorul de nuci", "c) Giselle"],
+            correct: 1,
+            points: 100,
+            explanation: "Spărgătorul de nuci (1892) are acțiunea plasată în ajunul Crăciunului și este unul dintre cele mai cunoscute balete asociate sezonului hibernal.",
+            sources: "Encyclopædia Britannica (The Nutcracker); Teatrul Bolșoi (arhive de repertoriu)."
+          },
+          {
+            q: "Cum se numesc micii colaci rituali împletiți în forma cifrei 8, copți în Ajun și oferiți în dar colindătorilor în semn de belșug și armonie?",
+            options: ["a) Cozonaci împletiți", "b) Crăciunei (colăcei de Crăciun)", "c) Plăcinte cu brânză"],
+            correct: 1,
+            points: 100,
+            explanation: "Colacii rituali au formă circulară sau împletită, simbolizând continuitatea, ospitalitatea și binecuvântarea casei.",
+            sources: "Ion Ghinoiu – Sărbători și obiceiuri românești (Editura Elion) / Dicționar. Mitologie română (Editura Univers Enciclopedic)."
+          }
+        ]
+      },
+      2: {
+        name: "Cunoscător",
+        label: "Nivelul 2: Cunoscător",
+        pointsPerQuestion: 150,
+        secondsPerQuestion: 20,
+        badgeFile: "Insigna Cunoscator.png",
+        questions: [
+          {
+            q: "„Iarna” face parte din ciclul muzical „Anotimpurile”. Cine este compozitorul?",
+            options: ["a) Antonio Vivaldi", "b) Johann Sebastian Bach", "c) Wolfgang Amadeus Mozart"],
+            correct: 0,
+            points: 150,
+            explanation: "„Iarna” este al patrulea concert din ciclul Anotimpurile (Op. 8), compus de italianul Antonio Vivaldi și publicat în 1725.",
+            sources: "Encyclopædia Britannica, articolul The Four Seasons; partitura originală, Antonio Vivaldi, Op. 8.; IMSLP / Petrucci Music Library."
+          },
+          {
+            q: "Cine a scris povestea „Fetița cu chibrituri”, a cărei acțiune are loc în seara de Anul Nou?",
+            options: ["a) Hans Christian Andersen", "b) Lewis Carroll", "c) Frații Grimm"],
+            correct: 0,
+            points: 150,
+            explanation: "Publicată în 1845, povestirea prezintă destinul tragic al unei fetițe sărace care încearcă să-și încălzească mâinile aprinzând chibrituri într-o seară geroasă de Anul Nou.",
+            sources: "H.C. Andersen Centre, Universitatea din Danemarca de Sud; edițiile originale ale basmelor lui Hans Christian Andersen."
           },
           {
             q: "Cum se continuă versul cunoscutului colind tradițional: „Astăzi s-a născut Hristos, / Mesia chip luminos...”?",
@@ -1011,24 +1203,16 @@
               "c) „Ninge peste dealuri / În noaptea cea sfântă!”"
             ],
             correct: 0,
-            points: 100,
+            points: 150,
             explanation: "Versurile continuă îndemnul liturgic și popular la laudă și bucurie pentru Nașterea Domnului.",
             sources: "Antologii de colinde românești; Basilica.ro."
-          }
-        ]
-      },
-      2: {
-        name: "Cunoscător",
-        label: "Nivelul 2: Cunoscător",
-        pointsPerQuestion: 150,
-        badgeFile: "Insigna Cunoscator.png",
-        questions: [
+          },
           {
             q: "Ce pictor olandez este autorul lucrării „Vânători în zăpadă” (1565)?",
             options: ["a) Rembrandt", "b) Pieter Bruegel cel Bătrân", "c) Johannes Vermeer"],
             correct: 1,
             points: 150,
-            explanation: "Tabloul face parte din seria anotimpurilor pictată de Pieter Bruegel cel Bătrân și se află în colecția Kunsthistorisches Museum din Viena.",
+            explanation: "Lucrarea este unul dintre cele mai cunoscute peisaje de iarnă din pictura europeană. Tabloul surprinde vânători care se întorc prin zăpadă și activitățile oamenilor dintr-un sat în timpul iernii. Face parte dintr-un ciclu dedicat anotimpurilor.",
             sources: "Kunsthistorisches Museum Wien; Encyclopædia Britannica."
           },
           {
@@ -1040,188 +1224,12 @@
             sources: "Royal Shakespeare Company; Encyclopædia Britannica."
           },
           {
-            q: "În ce țară europeană s-a dezvoltat tradiția bradului împodobit de Crăciun?",
-            options: ["a) Franța", "b) Germania", "c) Spania"],
-            correct: 1,
-            points: 150,
-            explanation: "Obiceiul modern al bradului de Crăciun împodobit s-a consolidat în spațiul germanic în epoca premodernă, de unde s-a răspândit internațional.",
-            sources: "Encyclopædia Britannica (Christmas tree); Library of Congress."
-          },
-          {
             q: "Ce compozitor a creat celebrul vals „Dunărea albastră”, interpretat în mod tradițional în cadrul Concertului de Anul Nou de la Viena?",
             options: ["a) Johann Strauss fiul", "b) Franz Schubert", "c) Frédéric Chopin"],
             correct: 0,
             points: 150,
             explanation: "Valsul An der schönen blauen Donau (Op. 314) a fost compus de Johann Strauss II în 1866–1867 și este un bis emblematic la Viena.",
             sources: "Wiener Philharmoniker; Musikverein Wien."
-          },
-          {
-            q: "În calendarul popular, ce sărbătoare marchează, de regulă, sfârșitul ciclului sărbătorilor de iarnă?",
-            options: ["a) Sfântul Nicolae", "b) Sfântul Ion (Soborul Sfântului Ioan Botezătorul)", "c) Sfântul Andrei"],
-            correct: 1,
-            points: 150,
-            explanation: "După Bobotează (6 ianuarie), ziua Sfântului Ion (7 ianuarie) încheie tradițional ciclul colindatului și al manifestărilor de iarnă.",
-            sources: "Institutul de Etnografie și Folclor „Constantin Brăiloiu”; Doxologia."
-          },
-          {
-            q: "Cum se numește forma tradițională de teatru popular românesc de iarnă, care pune în scenă drama religioasă a Nașterii Domnului și dialogul dintre Magi și regele Irod?",
-            options: ["a) Călușarii", "b) Viflaimul (sau Irozii)", "c) Jocul Ursului"],
-            correct: 1,
-            points: 150,
-            explanation: "Viflaimul este o piesă folclorică dramatică de Crăciun care îmbină elemente biblice cu personaje comice și satire sociale.",
-            sources: "Muzeul Țăranului Român; Dicționarul de etnologie și folclor."
-          },
-          {
-            q: "Cum se numesc obiectele de panificație împletite în forma cifrei 8, oferite în dar colindătorilor în semn de belșug și armonie?",
-            options: ["a) Cozonaci împletiți", "b) Colaci (sau Crăciunei)", "c) Plăcinte cu brânză"],
-            correct: 1,
-            points: 150,
-            explanation: "Colacii rituali au formă circulară sau împletită, simbolizând continuitatea, ospitalitatea și binecuvântarea casei.",
-            sources: "DEXonline; Muzeul Național al Satului „Dimitrie Gusti”."
-          },
-          {
-            q: "Ce poet a scris versuri memorabile despre iarnă, inclusiv poezia „Iarna”, în care apar versurile „Din văzduh cumplita iarnă cerne norii de zăpadă”?",
-            options: ["a) Mihai Eminescu", "b) Vasile Alecsandri", "c) George Coșbuc"],
-            correct: 1,
-            points: 150,
-            explanation: "„Iarna” face parte din ciclul Pasteluri de Vasile Alecsandri, publicat în revista Convorbiri literare.",
-            sources: "Academia Română (Dicționarul literaturii române); Biblioteca Academiei Române."
-          },
-          {
-            q: "Care este numele dansului ritualic cu măști, specific mai ales zonei Moldovei, în care un personaj mascat joacă, moare și apoi „învie”, simbolizând renașterea naturii?",
-            options: ["a) Jocul Caprei", "b) Călușarii", "c) Sârba"],
-            correct: 0,
-            points: 150,
-            explanation: "Jocul Caprei este un obicei cu mască zoomorfă a cărui secvență de cădere/moarte și ridicare simbolizează ciclul regenerării agrare.",
-            sources: "Institutul de Etnografie și Folclor „Constantin Brăiloiu”; Patrimoniul cultural imaterial (UNESCO / MC)."
-          },
-          {
-            q: "Cine este „Moș Ajun” în mitologia populară românească și care este legătura sa cu Moș Crăciun?",
-            options: [
-              "a) Fratele mai mic (sau ciobanul) lui Moș Crăciun, care vestește sărbătoarea pe 24 decembrie",
-              "b) Un spirit al pădurii fără legătură cu ciclul Crăciunului",
-              "c) Un personaj împrumutat din mitologia nordică în secolul XX"
-            ],
-            correct: 0,
-            points: 150,
-            explanation: "În credințele populare românești, Moș Ajun este asociat zilei de 24 decembrie și apare adesea ca frate mai mic sau păstor în relație cu Moș Crăciun.",
-            sources: "Romulus Vulcănescu, Mitologie română; DEXonline."
-          },
-          {
-            q: "Ce interpret celebru de muzică folk și colinde, originar din Maramureș, a lansat albumul „Colinde”?",
-            options: ["a) Ștefan Hrușcă", "b) Tudor Gheorghe", "c) Nicu Alifantis"],
-            correct: 0,
-            points: 150,
-            explanation: "Ștefan Hrușcă a consacrat publicului larg numeroase colinde tradiționale maramureșene prin discurile sale de sărbători.",
-            sources: "Documentarul AGERPRES dedicat lui Ștefan Hrușcă; Electrecord; UCMR."
-          },
-          {
-            q: "Ce compozitor român, autor al operetei „Crai nou”, a scris piese corale de iarnă și colinde?",
-            options: ["a) Ciprian Porumbescu", "b) George Enescu", "c) Dinu Lipatti"],
-            correct: 0,
-            points: 150,
-            explanation: "Ciprian Porumbescu a îmbinat filonul folcloric cu scriitura corală și teatrală, fiind cunoscut pentru opereta Crai nou și piese de inspirație populară.",
-            sources: "Muzeul Memorial „Ciprian Porumbescu” Stupca; Grove Music Online."
-          },
-          {
-            q: "Cine a regizat filmul animat de Crăciun „Polar Express” (2004), în care Tom Hanks interpretează mai multe roluri?",
-            options: ["a) Robert Zemeckis", "b) Chris Columbus", "c) Tim Burton"],
-            correct: 0,
-            points: 150,
-            explanation: "The Polar Express (2004) a fost regizat de Robert Zemeckis folosind tehnologia performance capture.",
-            sources: "American Film Institute (AFI); British Film Institute (BFI)."
-          },
-          {
-            q: "Ce piesă a dramaturgului norvegian Henrik Ibsen începe în Ajunul Crăciunului, cu Nora Helmer împodobind bradul?",
-            options: ["a) „O casă de păpuși” (Nora)", "b) „Strigoii”", "c) „Rața sălbatică”"],
-            correct: 0,
-            points: 150,
-            explanation: "Acțiunea dramei Et dukkehjem (1879) debutează în Ajunul Crăciunului în locuința familiei Helmer.",
-            sources: "National Library of Norway (IbsenStage); Encyclopædia Britannica."
-          }
-        ]
-      },
-      3: {
-        name: "Maestru",
-        label: "Nivelul 3: Maestru",
-        pointsPerQuestion: 200,
-        badgeFile: "Insigna Maestru.png",
-        questions: [
-          {
-            q: "Ce compozitor și etnomuzicolog român a publicat monumentala culegere „303 colinde cu text și melodie” (apărută la Craiova, premiată cu Premiul „Năsturel” în 1932)?",
-            options: ["a) Sabin Drăgoi", "b) Constantin Brăiloiu", "c) Béla Bartók"],
-            correct: 0,
-            points: 200,
-            explanation: "Sabin Drăgoi (1894–1968) a cules și notat peste 300 de colinde din Transilvania și Banat în volumul „303 colinde cu text și melodie”, valorificându-le în miniaturi polifonice precum „Colo-n susu”.",
-            sources: "Biblioteca Digitală a României (CIMEC)."
-          },
-          {
-            q: "Cine a compus muzica celebrului colind coral „O, ce veste minunată!” în forma sa armonizată pentru cor la 1906?",
-            options: ["a) Dumitru Georgescu Kiriac", "b) Sabin Drăgoi", "c) Gheorghe Dima"],
-            correct: 0,
-            points: 200,
-            explanation: "Melodia are rădăcini populare/tradiționale, iar armonizarea corală consacrată din 1906 îi este atribuită lui Dumitru Georgescu Kiriac.",
-            sources: "Universitatea Națională de Muzică București; Catalogul colecțiilor corale românești."
-          },
-          {
-            q: "În ce an a fost compus „Oratoriul Bizantin de Crăciun – Nașterea Domnului” de Paul Constantinescu?",
-            options: ["a) 1936", "b) 1947", "c) 1958"],
-            correct: 1,
-            points: 200,
-            explanation: "Finalizat în 1947, „Oratoriul Bizantin de Crăciun” îmbină cântarea psaltică de tradiție bizantină cu polifonia vocal-simfonică.",
-            sources: "Catalogul discografic al Editurii Casa Radio."
-          },
-          {
-            q: "Cine a regizat filmul de animație „Omul de zăpadă” (The Snowman), lansat în 1982?",
-            options: ["a) Dianne Jackson", "b) Hayao Miyazaki", "c) Walt Disney"],
-            correct: 0,
-            points: 200,
-            explanation: "Scurtmetrajul animat britanic The Snowman (1982), bazat pe cartea lui Raymond Briggs, a fost regizat de Dianne Jackson pentru Channel 4.",
-            sources: "British Film Institute / Channel 4."
-          },
-          {
-            q: "Ce pictor și grafician din Republica Moldova este renumit pentru lucrările dedicate satului tradițional, folclorului și obiceiurilor de iarnă?",
-            options: ["a) Igor Vieru", "b) Valentina Rusu-Ciobanu", "c) Aurel David"],
-            correct: 0,
-            points: 200,
-            explanation: "Igor Vieru (1923–1988), originar din Cernoleuca, a realizat pânze și ilustrații inspirate din tradițiile și bucuriile iernii.",
-            sources: "Muzeul Național de Artă al Moldovei (MNAM)."
-          },
-          {
-            q: "Care este originea probabilă a refrenului arhaic „Lerui, ler” din colindele românești, conform cercetătorilor?",
-            options: [
-              "a) Expresia latină Domine Deus / Alleluia ori o ipoteză solară/istorică (precum Aurelian)",
-              "b) Un împrumut lexical recent din franceza secolului XIX",
-              "c) O onomatopee introdusă exclusiv în tipăriturile secolului XX"
-            ],
-            correct: 0,
-            points: 200,
-            explanation: "Etimologia refrenului „lerui, ler” rămâne disputată în filologie, principalele ipoteze fiind formula latină Alleluia / Domine Deus sau reinterpretări antice.",
-            sources: "Alexandru Rosetti, Istoria limbii române; Petru Caraman."
-          },
-          {
-            q: "Ce compozitor și dirijor din Republica Moldova (1939–2024), fost profesor la AMTAP și autor al suitei corale „Colinde”, a marcat școala corală basarabeană?",
-            options: ["a) Teodor Zgureanu", "b) Eugen Doga", "c) Ștefan Neaga"],
-            correct: 0,
-            points: 200,
-            explanation: "Teodor Zgureanu (1939–2024) a condus colective corale de referință („Doina”, „Moldova”, „Renaissance”) și a compus lucrări corale pe teme de iarnă.",
-            sources: "Bibliomusic Chișinău; Revista Arta (AȘM)."
-          },
-          {
-            q: "Ce compozitor baroc german a scris „Oratoriul de Crăciun” (Weihnachtsoratorium, BWV 248)?",
-            options: ["a) Johann Sebastian Bach", "b) Georg Philipp Telemann", "c) Dietrich Buxtehude"],
-            correct: 0,
-            points: 200,
-            explanation: "Weihnachtsoratorium (BWV 248) este alcătuit din șase cantate destinate perioadei dintre Crăciun și Bobotează, compuse de Johann Sebastian Bach în 1734.",
-            sources: "Bach Digital (Bach-Archiv Leipzig); Grove Music Online."
-          },
-          {
-            q: "Ce muzicolog și folclorist de referință din Republica Moldova a avut un rol esențial în culegerea și cercetarea colindelor basarabene?",
-            options: ["a) Gleb Ciaicovschi-Mereșanu", "b) Gavriil Musicescu", "c) Alexandru Cristea"],
-            correct: 0,
-            points: 200,
-            explanation: "Gleb Ciaicovschi-Mereșanu (1919–1999) a activat în cadrul cabinetului de folclor de la Conservatorul din Chișinău (actualmente AMTAP).",
-            sources: "Agenția Națională a Arhivelor din RM; Repozitoriul AMTAP."
           },
           {
             q: "Ce sacrificiu fac Della și Jim în ajunul Crăciunului, în celebra nuvelă „Darul magilor” (The Gift of the Magi) de O. Henry?",
@@ -1231,9 +1239,150 @@
               "c) Își vând locuința pentru a finanța un spectacol caritabil de teatru"
             ],
             correct: 0,
-            points: 200,
-            explanation: "Della își vinde părul pentru lanțul de platină al ceasului lui Jim, iar Jim își vinde ceasul pentru pieptenii ornamentali ai Dellei.",
+            points: 150,
+            explanation: "În povestirea publicată de O. Henry în 1905, Della își taie și își vinde părul lung pentru a-i cumpăra lui Jim un lanț din platină pentru ceasul său de buzunar, în timp ce Jim își vinde ceasul pentru a-i lua Dellei un set de piepteni ornamentali pentru păr.",
             sources: "Encyclopædia Britannica; Library of Congress."
+          },
+          {
+            q: "Cine a scris poezia „Iarna”, care începe cu versul „Din văzduh cumplita iarnă cerne norii de zăpadă”?",
+            options: ["a) Mihai Eminescu", "b) Vasile Alecsandri", "c) George Coșbuc"],
+            correct: 1,
+            points: 150,
+            explanation: "Poezia face parte din ciclul „Pasteluri”, în care Vasile Alecsandri surprinde peisaje și fenomene ale naturii, folosind imagini artistice sugestive.",
+            sources: "Academia Română (Dicționarul literaturii române); Biblioteca Academiei Române."
+          },
+          {
+            q: "Care joc popular cu măști de iarnă simbolizează fertilitatea, renașterea naturii și alungarea spiritelor rele prin zgomotul clopoțeilor și mișcări viguroase?",
+            options: ["a) Hora mare", "b) Capra", "c) Bătuta"],
+            correct: 1,
+            points: 150,
+            explanation: "Jocul Caprei este un obicei cu mască zoomorfă, însoțit de muzică, dans și momente dramatice. În interpretările etnografice, capra este asociată cu fertilitatea, vitalitatea și speranța unei recolte bogate. Semnificațiile și desfășurarea obiceiului pot varia regional.",
+            sources: "Muzeul Etnografic Anton Badea, Reghin, Ciclul anotimpurilor; Ion Ghinoiu, Sărbători și obiceiuri românești."
+          },
+          {
+            q: "Ce interpret celebru de muzică folk și colinde, originar din Maramureș, a lansat albumul „Colinde”?",
+            options: ["a) Ștefan Hrușcă", "b) Tudor Gheorghe", "c) Nicu Alifantis"],
+            correct: 0,
+            points: 150,
+            explanation: "Ștefan Hrușcă a consacrat publicului larg numeroase colinde tradiționale maramureșene prin discurile sale de sărbători.",
+            sources: "Documentarul AGERPRES dedicat lui Ștefan Hrușcă; Electrecord / arhive discografice românești; Uniunea Compozitorilor și Muzicologilor din România (UCMR)."
+          },
+          {
+            q: "Cine a regizat filmul animat de Crăciun „Polar Express” (2004), în care Tom Hanks interpretează mai multe roluri?",
+            options: ["a) Robert Zemeckis", "b) Chris Columbus", "c) Tim Burton"],
+            correct: 0,
+            points: 150,
+            explanation: "The Polar Express (2004) a fost regizat de Robert Zemeckis folosind tehnologia performance capture.",
+            sources: "American Film Institute (AFI); British Film Institute (BFI)."
+          }
+        ]
+      },
+      3: {
+        name: "Maestru",
+        label: "Nivelul 3: Maestru",
+        pointsPerQuestion: 200,
+        secondsPerQuestion: 30,
+        badgeFile: "Insigna Maestru.png",
+        questions: [
+          {
+            q: "Cum se numește spectacolul tradițional de teatru popular românesc ce dramatizează episodul biblic al întâlnirii dintre Irod și cei trei crai de la Răsărit?",
+            options: ["a) Călușarii", "b) Viflaimul (sau Irozii)", "c) Jocul Ursului"],
+            correct: 1,
+            points: 200,
+            explanation: "Viflaimul este o piesă folclorică dramatică de Crăciun care îmbină elemente biblice cu personaje comice și satire sociale.",
+            sources: "Muzeul Țăranului Român; Dicționarul de etnologie și folclor."
+          },
+          {
+            q: "Ce ansamblu etnofolcloric din Republica Moldova, fondat în anul 1980 de folcloristul Andrei Tamazlâcaru, a readus în circuitul cultural colinde autentice?",
+            options: ["a) Ansamblul „Lăutarii”", "b) Ansamblul „Tălăncuța”", "c) Ansamblul „Busuioc Moldovenesc”"],
+            correct: 1,
+            points: 200,
+            explanation: "În anul 1980, folcloristul și etnomuzicologul Andrei Tamazlâcaru a fondat, pe lângă Casa de Creație Populară din Chișinău, ansamblul etnofolcloric «Tălăncuța», valorificând repertoriul cules în cadrul expedițiilor de cercetare a folclorului autentic.",
+            sources: "Agenția Națională a Arhivelor a Republicii Moldova – Material de arhivă (1986); BURLACU, Doina. Andrei Tamazlâcaru [pliant biobibliografic] / Biblioteca Națională pentru Copii „Ion Creangă”, Chișinău, 2021."
+          },
+          {
+            q: "Ce piesă a dramaturgului norvegian Henrik Ibsen începe în Ajunul Crăciunului, cu Nora Helmer împodobind bradul?",
+            options: ["a) „O casă de păpuși” (Nora)", "b) „Strigoii”", "c) „Rața sălbatică”"],
+            correct: 0,
+            points: 200,
+            explanation: "Drama „O casă de păpuși” (Et dukkehjem), publicată în 1879, începe în perioada Crăciunului și prezintă viața familiei Helmer. Bradul și pregătirile festive contrastează cu tensiunile ascunse din familie.",
+            sources: "Henrik Ibsen, Et dukkehjem (1879); IbsenStage, Centrul pentru Studii Ibsen, Universitatea din Oslo."
+          },
+          {
+            q: "Ce compozitor și etnomuzicolog român a publicat volumul „303 colinde cu text și melodie”, o importantă colecție de folclor muzical?",
+            options: ["a) Sabin Drăgoi", "b) Constantin Brăiloiu", "c) Béla Bartók"],
+            correct: 0,
+            points: 200,
+            explanation: "Volumul valorifică 303 colinde selectate dintr-o colecție mult mai amplă, culese în special din Transilvania și Banat. Lucrarea este importantă atât prin materialul muzical documentat, cât și prin studiul introductiv de analiză folcloristică.",
+            sources: "Sabin V. Drăgoi, 303 colinde cu text și melodie; revista Music and Letters, recenzia volumului din 1931; studii de istoria muzicii românești."
+          },
+          {
+            q: "În ce piesă a lui Anton Pavlovici Cehov, Actul al II-lea surprinde o atmosferă de sărbătoare de iarnă, cu personaje mascate?",
+            options: ["a) Pescărușul", "b) Trei surori", "c) Livada de vișini"],
+            correct: 1,
+            points: 200,
+            explanation: "Scrisă în 1900 și montată în 1901 la Teatrul de Artă din Moscova, piesa urmărește destinele surorilor Olga, Mașa și Irina Prozorov; în Actul al II-lea, atmosfera hibernală și carnavalul din afara casei — frigul, vântul și viscolul — accentuează izolarea provincială și imposibilitatea evadării.",
+            sources: "Cehov, Anton Pavlovici. Trei surori [traducere de Moni Ghelerter și Radu Teculescu], în: Teatru, București: Editura pentru Literatură Universală, 1963."
+          },
+          {
+            q: "Cine este compozitorul lucrării „Nașterea Domnului – Oratoriu bizantin de Crăciun”, prezentată în primă audiție la Ateneul Român în decembrie 1947?",
+            options: ["a) George Enescu", "b) Paul Constantinescu", "c) Dimitrie Cuclin"],
+            correct: 1,
+            points: 200,
+            explanation: "Finalizat în 1947, „Oratoriul Bizantin de Crăciun” (structurat în două părți: Buna Vestire și Nașterea) este una dintre capodoperele muzicii culte românești din secolul XX, valorificând tropare, condace și melodii arhaice de Crăciun.",
+            sources: "Catalogul discografic al Editurii Casa Radio / Discogs."
+          },
+          {
+            q: "Cine este autorul nuvelei „Colind de Crăciun” (A Christmas Carol)?",
+            options: ["a) Charles Dickens", "b) Mark Twain", "c) Oscar Wilde"],
+            correct: 0,
+            points: 200,
+            explanation: "Povestirea a fost publicată în decembrie 1843. Prin transformarea personajului Scrooge, Dickens transmite un mesaj despre generozitate, compasiune și responsabilitate față de ceilalți.",
+            sources: "British Library; Encyclopædia Britannica."
+          },
+          {
+            q: "Cine a regizat filmul de animație „Omul de zăpadă” (The Snowman), lansat în 1982?",
+            options: ["a) Dianne Jackson", "b) Hayao Miyazaki", "c) Walt Disney"],
+            correct: 0,
+            points: 200,
+            explanation: "Filmul britanic din 1982 este adaptat după cartea ilustrată fără cuvinte a lui Raymond Briggs. Regia este semnată de Dianne Jackson, iar muzica de Howard Blake; filmul este cunoscut mai ales pentru cântecul „Walking in the Air”.",
+            sources: "British Film Institute (BFI), „How The Snowman was built”; Australian Centre for the Moving Image (ACMI), fișa de catalog „The Snowman” (1982)."
+          },
+          {
+            q: "Ce pictor și grafician din Republica Moldova este renumit pentru lucrările dedicate satului tradițional, folclorului și obiceiurilor de iarnă, printre care ilustrațiile și compozițiile cu copii la colindat și jocuri în zăpadă?",
+            options: ["a) Igor Vieru", "b) Valentina Rusu-Ciobanu", "c) Aurel David"],
+            correct: 0,
+            points: 200,
+            explanation: "Igor Vieru (1923–1988), originar din satul Cernoleuca, a plasat universul rural, datinile strămoșești și folclorul în centrul operei sale. Pe lângă pânzele sale monumentale, artistul a realizat celebre ilustrații de carte inspirate din literatura și tradițiile de iarnă (precum scenele cu colindători și bucuriile iernii în sat).",
+            sources: "Muzeul Național de Artă al Moldovei (MNAM); Expoziția comemorativă „Igor Vieru – 100 de ani de la naștere” (MNAM / Uniunea Artiștilor Plastici din Moldova)."
+          },
+          {
+            q: "Care dintre următoarele afirmații despre originea refrenului arhaic „Lerui, ler”, întâlnit în colindele românești, este cea mai prudentă din punct de vedere filologic?",
+            options: [
+              "a) Originea sa este considerată probabil legată de o formulă religioasă latină, dar explicația nu trebuie tratată ca certitudine absolută",
+              "b) Un împrumut lexical recent din franceza secolului XIX",
+              "c) A fost inventat de compozitorii români în secolul al XX-lea"
+            ],
+            correct: 0,
+            points: 200,
+            explanation: "Refrenul „Lerui, ler” este o formulă tradițională arhaică, prezentă în numeroase colinde. În literatura filologică există ipoteze privind legătura sa cu formule latine religioase, însă etimologia nu trebuie prezentată drept definitiv stabilită.",
+            sources: "Alexandru Rosetti, Istoria limbii române; Petru Caraman, studii despre colinde."
+          },
+          {
+            q: "Ce compozitor a scris „Oratoriul de Crăciun” (Weihnachtsoratorium, BWV 248)?",
+            options: ["a) Johann Sebastian Bach", "b) Georg Philipp Telemann", "c) Dietrich Buxtehude"],
+            correct: 0,
+            points: 200,
+            explanation: "Weihnachtsoratorium (BWV 248) este alcătuit din șase cantate destinate perioadei dintre Crăciun și Bobotează, compuse de Johann Sebastian Bach în 1734.",
+            sources: "Bach Digital (Bach-Archiv Leipzig); Grove Music Online."
+          },
+          {
+            q: "Ce muzicolog și folclorist de referință din Republica Moldova a avut un rol esențial în culegerea, cercetarea și valorificarea colindelor și a cântecelor tradiționale basarabene?",
+            options: ["a) Gleb Ciaicovschi-Mereșanu", "b) Gavriil Musicescu", "c) Alexandru Cristea"],
+            correct: 0,
+            points: 200,
+            explanation: "Gleb Ciaicovschi-Mereșanu (1919–1999) a fost un muzicolog, folclorist și pedagog de prim rang, implicat încă de la începuturile cabinetului de folclor de la Conservatorul din Chișinău (actualmente AMTAP) în culegerea, descifrarea și sistematizarea repertoriului tradițional.",
+            sources: "Agenția Națională a Arhivelor din Republica Moldova (arhiva.gov.md); Repozitoriul instituțional AMTAP (repository.amtap.md); Revista AMTAP (revista.amtap.md)."
           }
         ]
       }
@@ -1245,7 +1394,11 @@
       ...LEVELS[3].questions
     ];
 
+    const DEFAULT_QUESTION_SECONDS = 20;
+    const FULL_QUESTION_SECONDS = 20;
+
     let selectedMode = "1";
+    let activeQuestionSeconds = DEFAULT_QUESTION_SECONDS;
     let sessionQuestions = [];
     let sessionLabel = "";
     let currentIndex = 0;
@@ -1253,7 +1406,7 @@
     let score = 0;
     let maxScore = 0;
     let correctCount = 0;
-    let remainingSeconds = QUESTION_SECONDS;
+    let remainingSeconds = DEFAULT_QUESTION_SECONDS;
     let totalElapsedSeconds = 0;
     let questionAnswered = false;
     let timerInterval = null;
@@ -1299,15 +1452,18 @@
       return text.replace(/^[a-c]\)\s*/i, "");
     }
 
-    function badgeFallbackSvg(label) {
-      const safe = String(label || "AMTAP").replace(/[<>&"]/g, "");
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='180' height='240' viewBox='0 0 180 240'>
-        <rect width='180' height='240' rx='18' fill='#091933' stroke='#f2d28b' stroke-width='4'/>
-        <circle cx='90' cy='102' r='46' fill='rgba(217,176,90,0.18)' stroke='#f2d28b' stroke-width='3'/>
-        <text x='90' y='110' text-anchor='middle' fill='#f2d28b' font-family='Cinzel,serif' font-size='22' font-weight='700'>AMTAP</text>
-        <text x='90' y='182' text-anchor='middle' fill='#ffffff' font-family='Plus Jakarta Sans,sans-serif' font-size='16' font-weight='700'>${safe}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    function getSecondsForMode(mode) {
+      if (mode === "full") return FULL_QUESTION_SECONDS;
+      const lvl = LEVELS[Number(mode)];
+      return (lvl && lvl.secondsPerQuestion) ? lvl.secondsPerQuestion : DEFAULT_QUESTION_SECONDS;
+    }
+
+    function updateTimerToggleButton() {
+      const btn = document.getElementById("timerToggleBtn");
+      btn.setAttribute("aria-pressed", String(timerEnabled));
+      btn.textContent = timerEnabled
+        ? `⏱️ Cronometru: Activ (${activeQuestionSeconds}s)`
+        : "⏱️ Cronometru: Oprit";
     }
 
     function initSnow() {
@@ -1396,7 +1552,7 @@
         timerLabel.classList.remove("urgent");
         return;
       }
-      remainingSeconds = QUESTION_SECONDS;
+      remainingSeconds = activeQuestionSeconds;
       updateTimerLabel();
       timerInterval = setInterval(() => {
         if (questionAnswered) return;
@@ -1421,20 +1577,47 @@
       });
     }
 
+    function startSession(mode) {
+      selectedMode = mode;
+      activeQuestionSeconds = getSecondsForMode(mode);
+      updateTimerToggleButton();
+
+      document.querySelectorAll(".level-card").forEach(c => {
+        c.classList.toggle("selected", c.dataset.level === mode);
+      });
+
+      if (mode === "full") {
+        sessionQuestions = shuffleArray(FULL_QUESTIONS);
+        sessionLabel = "Provocare completă (33 întrebări)";
+      } else {
+        const lvl = LEVELS[Number(mode)];
+        sessionQuestions = shuffleArray(lvl.questions);
+        sessionLabel = lvl.label;
+      }
+
+      currentIndex = 0;
+      score = 0;
+      maxScore = sessionQuestions.reduce((acc, q) => acc + q.points, 0);
+      correctCount = 0;
+      totalElapsedSeconds = 0;
+
+      showScreen("quizScreen");
+      renderQuestion();
+    }
+
     document.querySelectorAll(".level-card").forEach(card => {
       card.addEventListener("click", () => {
         document.querySelectorAll(".level-card").forEach(c => c.classList.remove("selected"));
         card.classList.add("selected");
         selectedMode = card.dataset.level;
+        activeQuestionSeconds = getSecondsForMode(selectedMode);
+        updateTimerToggleButton();
       });
     });
 
-    document.getElementById("timerToggleBtn").addEventListener("click", (e) => {
+    document.getElementById("timerToggleBtn").addEventListener("click", () => {
       timerEnabled = !timerEnabled;
-      e.currentTarget.setAttribute("aria-pressed", String(timerEnabled));
-      e.currentTarget.textContent = timerEnabled
-        ? `⏱️ Cronometru: Activ (${QUESTION_SECONDS}s)`
-        : "⏱️ Cronometru: Oprit";
+      updateTimerToggleButton();
       if (!quizScreen.classList.contains("hidden") && !questionAnswered) {
         if (timerEnabled) startQuestionTimer();
         else {
@@ -1456,12 +1639,7 @@
       if (visible && visible.id !== "exportScreen") previousScreenId = visible.id;
       renderExportTable();
       showScreen("exportScreen");
-    });
-
-    document.getElementById("resultExportBtn").addEventListener("click", () => {
-      previousScreenId = "resultScreen";
-      renderExportTable();
-      showScreen("exportScreen");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     document.getElementById("backFromExportBtn").addEventListener("click", () => {
@@ -1469,23 +1647,11 @@
     });
 
     document.getElementById("startBtn").addEventListener("click", () => {
-      if (selectedMode === "full") {
-        sessionQuestions = shuffleArray(FULL_QUESTIONS);
-        sessionLabel = "Provocare completă (35 întrebări)";
-      } else {
-        const lvl = LEVELS[Number(selectedMode)];
-        sessionQuestions = shuffleArray(lvl.questions);
-        sessionLabel = lvl.label;
-      }
+      startSession(selectedMode);
+    });
 
-      currentIndex = 0;
-      score = 0;
-      maxScore = sessionQuestions.reduce((acc, q) => acc + q.points, 0);
-      correctCount = 0;
-      totalElapsedSeconds = 0;
-
-      showScreen("quizScreen");
-      renderQuestion();
+    document.getElementById("replayLevelBtn").addEventListener("click", () => {
+      startSession(selectedMode);
     });
 
     function renderQuestion() {
@@ -1533,7 +1699,7 @@
       buttons[currentCorrectDisplayIndex].classList.add("correct");
 
       if (isTimeout) {
-        feedbackStatus.textContent = "Timpul a expirat (20s).";
+        feedbackStatus.textContent = `Timpul a expirat (${activeQuestionSeconds}s).`;
         feedbackStatus.className = "feedback-status err";
         playTone("wrong");
       } else if (chosenIdx === currentCorrectDisplayIndex) {
@@ -1619,11 +1785,30 @@
       const summaryEl = document.getElementById("resultSummary");
       const badgeImg = document.getElementById("resultBadgeImg");
       const badgeCaption = document.getElementById("resultBadgeCaption");
+      const finalQuoteEl = document.getElementById("finalQuote");
+      const nextLevelBox = document.getElementById("nextLevelBox");
+      const nextLevelBtn = document.getElementById("nextLevelBtn");
       const downloadBtn = document.getElementById("downloadBadgeBtn");
-      const nameInputWrap = document.getElementById("recipientName").parentElement;
+      const nameInputWrap = document.getElementById("badgeClaimBox");
 
       summaryEl.textContent =
         `Ai răspuns corect la ${correctCount} din ${total} întrebări (${pctRounded}%) · Punctaj: ${score} / ${maxScore} · Timp: ${timeText}`;
+
+      finalQuoteEl.textContent = LEVEL_CONGRATS[selectedMode] || LEVEL_CONGRATS["1"];
+
+      const isPerfect = correctCount === total && total > 0;
+      const encouragement = isPerfect ? PERFECT_SCORE_ENCOURAGEMENT[selectedMode] : null;
+      if (encouragement) {
+        nextLevelBox.textContent = encouragement.text;
+        nextLevelBox.classList.remove("hidden");
+        nextLevelBtn.textContent = encouragement.btnLabel;
+        nextLevelBtn.onclick = () => startSession(encouragement.nextMode);
+        nextLevelBtn.classList.remove("hidden");
+      } else {
+        nextLevelBox.classList.add("hidden");
+        nextLevelBtn.classList.add("hidden");
+        nextLevelBtn.onclick = null;
+      }
 
       if (badge.earned) {
         titleEl.textContent = `Insigna ${badge.name}`;
@@ -1651,8 +1836,8 @@
     document.getElementById("downloadBadgeBtn").addEventListener("click", async () => {
       if (!lastResultMeta.earned) return;
 
-      const recipient = document.getElementById("recipientName").value.trim() || "Participant AMTAP";
-      const total = sessionQuestions.length || 11;
+      const recipient = document.getElementById("recipientName").value.trim();
+      const total = sessionQuestions.length || 10;
       const timeText = timerEnabled ? formatClock(totalElapsedSeconds) : "Dezactivat";
       const statsLine = `Ai răspuns corect la ${correctCount} din ${total} întrebări (${lastResultMeta.pctRounded}%) · Punctaj: ${score} / ${maxScore} · Timp: ${timeText}`;
       const img = document.getElementById("resultBadgeImg");
@@ -1678,9 +1863,11 @@
         ctx.textAlign = "center";
         ctx.fillText("PROVOCAREA IERNII — BIBLIOTECA AMTAP", 480, 92);
 
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "600 32px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText(recipient, 480, 965);
+        if (recipient) {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "600 34px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText(recipient, 480, 965);
+        }
 
         ctx.fillStyle = "#f2d28b";
         ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
@@ -1688,7 +1875,29 @@
 
         ctx.fillStyle = "#e6eefc";
         ctx.font = "500 22px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText(statsLine, 480, 1070);
+        ctx.fillText(statsLine, 480, 1052);
+
+        const congratsRaw = (LEVEL_CONGRATS[selectedMode] || LEVEL_CONGRATS["1"]).replace(/^[„“]|[”″]$/g, "");
+        ctx.fillStyle = "#f2d28b";
+        ctx.font = "italic 21px 'Plus Jakarta Sans', sans-serif";
+        const words = congratsRaw.split(" ");
+        const lines = [];
+        let line = "";
+        for (const w of words) {
+          const test = line ? `${line} ${w}` : w;
+          if (ctx.measureText(test).width > 840) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        lines.slice(0, 2).forEach((l, i) => {
+          const prefix = i === 0 ? "„" : "";
+          const suffix = i === lines.slice(0, 2).length - 1 ? "”" : "";
+          ctx.fillText(`${prefix}${l}${suffix}`, 480, 1098 + i * 28);
+        });
 
         const triggerDownload = (href) => {
           const link = document.createElement("a");
@@ -1704,7 +1913,6 @@
           const dataUrl = canvas.toDataURL("image/png");
           triggerDownload(dataUrl);
         } catch (_) {
-          // Nu declanșăm link direct către PNG (deschide filă nouă în browser); informăm utilizatorul.
           alert(
             "Browserul a blocat exportul canvas (de obicei la deschiderea prin file://). " +
             "Rulează pagina printr-un server local (http://localhost) sau pe GitHub Pages pentru descărcarea insignei personalizate."
@@ -1789,7 +1997,6 @@
       const localItems = loadComments().map(c => ({ ...c, source: "local" }));
       const combined = remoteCommentsCache.length ? remoteCommentsCache : localItems;
 
-      // Adaugă eventualele comentarii locale recente care nu au apărut încă în răspunsul remote
       const seen = new Set(combined.map(c => `${c.date}|${c.author}|${c.text}`));
       localItems.forEach(c => {
         const key = `${c.date}|${c.author}|${c.text}`;
@@ -1870,7 +2077,7 @@
         headers.map(csvEscape).join(","),
         ...items.map(c => [c.date, c.author, c.role || "", c.mode || "", c.score || "", c.text].map(csvEscape).join(","))
       ];
-      downloadFile("comentarii_provocarea_iernii_amtap.csv", "﻿" + rows.join("\n"), "text/csv;charset=utf-8");
+      downloadFile("comentarii_provocarea_iernii_amtap.csv", "\uFEFF" + rows.join("\n"), "text/csv;charset=utf-8");
     });
 
     document.getElementById("clearCommentsBtn").addEventListener("click", () => {
@@ -1930,7 +2137,6 @@
         date: new Date().toISOString()
       };
 
-      // Păstrează arhivarea locală existentă.
       const items = loadComments();
       items.push(comment);
       localStorage.setItem(COMMENTS_KEY, JSON.stringify(items));
@@ -1939,8 +2145,6 @@
         statusEl.textContent = "Se trimite comentariul...";
       }
 
-      // Trimite separat comentariul către Google Sheets prin Apps Script.
-      // Apps Script primește JSON în e.postData.contents.
       fetch(COMMENTS_SHEET_URL, {
         method: "POST",
         mode: "no-cors",
@@ -1967,6 +2171,7 @@
     });
 
     initSnow();
+    updateTimerToggleButton();
   </script>
 </body>
 </html>
